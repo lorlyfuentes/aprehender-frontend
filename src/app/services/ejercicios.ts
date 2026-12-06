@@ -1,6 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Auth } from './auth';
+import { environment } from '../../environments/environment';
 
 export interface Ejercicio {
   _id: string;
@@ -17,7 +18,7 @@ export interface Ejercicio {
 export class EjerciciosService {
   private http = inject(HttpClient);
   private auth = inject(Auth);
-  private url = 'http://localhost:3000/api/ejercicios';
+  private url = `${environment.apiUrl}/ejercicios`;
 
   private encabezados() {
     return { Authorization: `Bearer ${this.auth.obtenerToken()}` };

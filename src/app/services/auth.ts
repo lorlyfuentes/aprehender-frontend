@@ -1,10 +1,11 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class Auth {
   private http = inject(HttpClient);
-  private url = 'http://localhost:3000/api/usuarios';
+  private url = `${environment.apiUrl}/usuarios`;
 
   login(correo: string, contrasena: string) {
     return this.http.post<{ mensaje: string; token: string }>(`${this.url}/login`, {
