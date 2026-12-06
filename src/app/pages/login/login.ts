@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
@@ -12,14 +12,27 @@ import { Auth } from '../../services/auth';
 export class Login {
   correo = '';
   contrasena = '';
+  error = signal('');
   private auth = inject(Auth);
   private router = inject(Router);
 
   iniciarSesion() {
+    this.error.set('');
     this.auth.login(this.correo, this.contrasena).subscribe({
       next: (respuesta) => {
         this.auth.guardarToken(respuesta.token);
         this.router.navigate(['/ejercicios']);
+      },
+      error: (respuesta) => {
+        if (respuesta.status === 0) {
+          this.error.set('No hay conexión con el servidor. Intenta más tarde.');
+          return;
+        }
+        this.error.set(
+          respuesta.error?.errores?.[0]?.msg ??
+            respuesta.error?.mensaje ??
+            'No se pudo iniciar sesión.',
+        );
       },
     });
   }
