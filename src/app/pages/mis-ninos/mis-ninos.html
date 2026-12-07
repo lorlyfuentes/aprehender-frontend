@@ -1,0 +1,18 @@
+<h1>¿Quién va a jugar hoy?</h1>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else {
+  <section>
+    @for (nino of ninos(); track nino.id) {
+      <article>
+        <h2>{{ nino.nombres }}</h2>
+        <p>{{ nombreGrado[nino.grado] }}</p>
+      </article>
+    } @empty {
+      <p>Todavía no tienes niños registrados.</p>
+    }
+  </section>
+}
