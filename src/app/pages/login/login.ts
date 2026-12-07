@@ -21,7 +21,11 @@ export class Login {
     this.auth.login(this.correo, this.contrasena).subscribe({
       next: (respuesta) => {
         this.auth.guardarToken(respuesta.token);
-        this.router.navigate(['/ejercicios']);
+        if (this.auth.obtenerRol() === 'familia') {
+          this.router.navigate(['/mis-ninos']);
+        } else {
+          this.router.navigate(['/ejercicios']);
+        }
       },
       error: (respuesta) => {
         if (respuesta.status === 0) {
