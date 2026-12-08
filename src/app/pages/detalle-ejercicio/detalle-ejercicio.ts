@@ -2,9 +2,10 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Ejercicio, EjerciciosService } from '../../services/ejercicios';
 import { Auth } from '../../services/auth';
+import { Nicoo } from '../../components/nicoo/nicoo';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, Nicoo],
   selector: 'app-detalle-ejercicio',
   styleUrl: './detalle-ejercicio.css',
   templateUrl: './detalle-ejercicio.html',

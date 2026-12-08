@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { Auth } from '../../services/auth';
+import { Nicoo } from '../nicoo/nicoo';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Nicoo],
   selector: 'app-marco',
   styleUrl: './marco.css',
   templateUrl: './marco.html',

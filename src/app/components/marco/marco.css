@@ -1,5 +1,17 @@
 .marco-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 16px;
+}
+
+.marco-nicoo {
+  width: 56px;
+  padding: 4px;
+  background: var(--blanco);
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  box-shadow: 0 4px 0 var(--tinta);
 }
 
 .marco-nombre {
