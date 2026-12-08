@@ -1,8 +1,9 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Nino, NinosService } from '../../services/ninos';
+import { Nicoo } from '../../components/nicoo/nicoo';
 
 @Component({
-  imports: [],
+  imports: [Nicoo],
   selector: 'app-mis-ninos',
   styleUrl: './mis-ninos.css',
   templateUrl: './mis-ninos.html',
