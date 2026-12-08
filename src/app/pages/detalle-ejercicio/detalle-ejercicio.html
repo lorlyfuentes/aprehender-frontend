@@ -2,12 +2,12 @@
 
 @if (ejercicio(); as detalle) {
   <div class="caja">
+    <p class="chip">Nivel: {{ detalle.nivel }}</p>
     <h1>{{ detalle.titulo }}</h1>
-    <p>Nivel: {{ detalle.nivel }}</p>
-    <p>{{ detalle.consigna }}</p>
+    <p class="consigna">{{ detalle.consigna }}</p>
 
     @if (detalle.pista) {
-      <p>Pista: {{ detalle.pista }}</p>
+      <p class="pista"><strong>Pista:</strong> {{ detalle.pista }}</p>
     }
 
     <div class="opciones">
