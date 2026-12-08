@@ -1,5 +1,10 @@
 <h1>¿Quién va a jugar hoy?</h1>
 
+<div class="mascota">
+  <app-nicoo class="nicoo" />
+  <p class="bocadillo">¡Hola! Elige quién va a jugar.</p>
+</div>
+
 @if (cargando()) {
   <p>Cargando...</p>
 } @else if (error()) {
