@@ -1,0 +1,27 @@
+<h1>Cuentas pendientes</h1>
+<p class="explicacion">Revisa los datos de cada docente o terapeuta antes de activar su cuenta.</p>
+
+@if (mensaje()) {
+  <p class="aviso-exito" aria-live="polite">{{ mensaje() }}</p>
+}
+
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <section>
+    @for (usuario of usuarios(); track usuario._id) {
+      <article>
+        <p class="etiqueta-rol">{{ nombreRol[usuario.rol] ?? usuario.rol }}</p>
+        <h2>{{ usuario.nombre }}</h2>
+        <p class="correo">{{ usuario.correo }}</p>
+        <button type="button" (click)="activar(usuario)">Activar</button>
+      </article>
+    } @empty {
+      <p>No hay cuentas pendientes.</p>
+    }
+  </section>
+}
