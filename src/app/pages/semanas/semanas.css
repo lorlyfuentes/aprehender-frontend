@@ -1,18 +1,27 @@
 .semana-juegos {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.semana-juegos li {
+.semana-juegos a {
+  display: block;
   padding: 10px 14px;
   background: var(--crema);
   border: 3px solid var(--tinta);
   border-radius: 16px;
+  box-shadow: 0 4px 0 var(--tinta);
+  color: var(--tinta);
   font-weight: 700;
+  text-decoration: none;
+}
+
+.semana-juegos a:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--tinta);
 }
 
 .bloqueada {
