@@ -31,6 +31,9 @@
         @case ('opciones') {
           <app-juego-opciones [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
         }
+        @case ('sonido') {
+          <app-juego-opciones [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
+        }
         @default {
           <div class="mascota">
             <app-nicoo class="nicoo" />
