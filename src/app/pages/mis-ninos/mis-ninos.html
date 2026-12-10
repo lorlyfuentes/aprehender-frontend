@@ -15,6 +15,7 @@
       <article>
         <h2>{{ nino.nombres }}</h2>
         <p>{{ nombreGrado[nino.grado] }}</p>
+        <a class="boton boton-jugar" [routerLink]="['/ninos', nino.id, 'semanas']">Jugar</a>
       </article>
     } @empty {
       <p>Todavía no tienes niños registrados.</p>
