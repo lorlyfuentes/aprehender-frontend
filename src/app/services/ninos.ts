@@ -9,6 +9,16 @@ export interface Nino {
   grado: string;
 }
 
+export interface NinoSinAsignar {
+  id: string;
+  nombres: string;
+  apellidos: string;
+  grado: string;
+  colegio?: string;
+  docente: string | null;
+  terapeuta: string | null;
+}
+
 @Service()
 export class NinosService {
   private http = inject(HttpClient);
@@ -16,5 +26,16 @@ export class NinosService {
 
   listarMisNinos() {
     return this.http.get<{ ninos: Nino[] }>(this.url);
+  }
+
+  listarSinAsignar() {
+    return this.http.get<{ ninos: NinoSinAsignar[] }>(`${this.url}/sin-asignar`);
+  }
+
+  asignar(id: string, docenteId: string, terapeutaId: string) {
+    return this.http.put<{ mensaje: string }>(`${this.url}/${id}/asignar`, {
+      docenteId,
+      terapeutaId,
+    });
   }
 }
