@@ -22,7 +22,9 @@
           <h2>Semana {{ semana.numero }}</h2>
           <ul class="semana-juegos">
             @for (juego of semana.juegos; track juego._id) {
-              <li>{{ juego.titulo }}</li>
+              <li>
+                <a [routerLink]="['/ninos', ninoId, 'juegos', juego._id]">{{ juego.titulo }}</a>
+              </li>
             }
           </ul>
         </article>

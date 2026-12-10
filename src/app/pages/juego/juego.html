@@ -1,0 +1,45 @@
+<a class="boton" [routerLink]="['/ninos', ninoId, 'semanas']"><span aria-hidden="true">←</span> Atrás</a>
+
+@if (error()) {
+  <div class="mascota">
+    <app-nicoo class="nicoo" />
+    <p class="bocadillo" aria-live="polite">{{ error() }}</p>
+  </div>
+} @else if (juego(); as datos) {
+  <div class="caja">
+    <h1>{{ datos.titulo }}</h1>
+
+    @if (terminado()) {
+      <div class="mascota">
+        <app-nicoo class="nicoo" />
+        <p class="bocadillo" aria-live="polite">¡Terminaste! Hiciste un gran trabajo.</p>
+      </div>
+
+      @if (datos.cuaderno) {
+        <p class="cuaderno"><strong>En tu cuaderno:</strong> {{ datos.cuaderno }}</p>
+      }
+
+      @if (avisoGuardado()) {
+        <p class="aviso" aria-live="polite">{{ avisoGuardado() }}</p>
+      }
+
+      <a class="boton volver" [routerLink]="['/ninos', ninoId, 'semanas']">Volver a mis semanas</a>
+    } @else {
+      <p class="consigna">{{ datos.consigna }}</p>
+
+      @switch (datos.mecanica) {
+        @case ('opciones') {
+          <app-juego-opciones [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
+        }
+        @default {
+          <div class="mascota">
+            <app-nicoo class="nicoo" />
+            <p class="bocadillo">Este juego llega pronto.</p>
+          </div>
+        }
+      }
+    }
+  </div>
+} @else {
+  <p>Cargando juego...</p>
+}

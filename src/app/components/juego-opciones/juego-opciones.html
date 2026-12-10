@@ -1,0 +1,41 @@
+<p class="progreso">Ronda {{ indice() + 1 }} de {{ rondas().length }}</p>
+
+@if (ronda().texto; as texto) {
+  <p class="palabra">{{ texto }}</p>
+}
+
+@if (ronda().audio; as audio) {
+  <button type="button" class="boton escuchar" (click)="escuchar(audio)">
+    <svg class="altavoz" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9h4l5-4v14l-5-4H4z" />
+      <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+    </svg>
+    Escuchar
+  </button>
+}
+
+<div class="opciones">
+  @for (opcion of ronda().opciones ?? []; track opcion) {
+    <button
+      type="button"
+      class="opcion"
+      [class.letra]="opcion.length === 1"
+      [class.correcta]="elegida() === opcion && acerto()"
+      [class.incorrecta]="elegida() === opcion && !acerto()"
+      (click)="elegir(opcion)"
+    >
+      {{ opcion }}
+    </button>
+  }
+</div>
+
+<div class="mascota">
+  <app-nicoo class="nicoo" />
+  <p class="bocadillo" aria-live="polite">{{ mensaje() }}</p>
+</div>
+
+@if (acerto()) {
+  <button type="button" class="siguiente" (click)="siguiente()">
+    {{ esUltima() ? 'Terminar' : 'Siguiente' }}
+  </button>
+}

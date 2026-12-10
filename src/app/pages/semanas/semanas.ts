@@ -15,6 +15,7 @@ export class Semanas implements OnInit {
   juegos = signal<Juego[]>([]);
   cargando = signal(true);
   error = signal('');
+  ninoId = '';
   private ruta = inject(ActivatedRoute);
   private juegosService = inject(JuegosService);
 
@@ -27,8 +28,8 @@ export class Semanas implements OnInit {
   });
 
   ngOnInit() {
-    const ninoId = this.ruta.snapshot.paramMap.get('ninoId') ?? '';
-    this.juegosService.listarPorNino(ninoId).subscribe({
+    this.ninoId = this.ruta.snapshot.paramMap.get('ninoId') ?? '';
+    this.juegosService.listarPorNino(this.ninoId).subscribe({
       next: (respuesta) => {
         this.nivel.set(respuesta.nivel);
         this.semanaActual.set(respuesta.semanaActual);

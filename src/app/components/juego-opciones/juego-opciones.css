@@ -1,0 +1,44 @@
+.progreso {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.palabra {
+  margin: 8px 0 16px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(36px, 8vw, 56px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.escuchar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.altavoz {
+  width: 24px;
+  height: 24px;
+}
+
+.altavoz path:first-child {
+  fill: var(--tinta);
+}
+
+.altavoz path:last-child {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.opcion.letra {
+  min-height: 110px;
+  font-size: clamp(44px, 10vw, 64px);
+}
+
+.siguiente {
+  margin-top: 20px;
+}
