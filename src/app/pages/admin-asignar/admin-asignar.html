@@ -1,0 +1,56 @@
+<app-menu-admin />
+
+<h1>Asignar niños</h1>
+<p class="explicacion">Elige el docente y el terapeuta que acompañarán a cada niño.</p>
+
+@if (mensaje()) {
+  <p class="aviso-exito" aria-live="polite">{{ mensaje() }}</p>
+}
+
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <section>
+    @for (nino of ninos(); track nino.id) {
+      <article>
+        <h2>{{ nino.nombres }} {{ nino.apellidos }}</h2>
+        <p>
+          {{ nombreGrado[nino.grado] }}
+          @if (nino.colegio) {
+            · {{ nino.colegio }}
+          }
+        </p>
+
+        <label [for]="'docente-' + nino.id">Docente</label>
+        <select #docente [id]="'docente-' + nino.id">
+          <option value="">Elige un docente</option>
+          @for (persona of docentes(); track persona._id) {
+            <option [value]="persona._id" [selected]="persona._id === nino.docente">
+              {{ persona.nombre }}
+            </option>
+          }
+        </select>
+
+        <label [for]="'terapeuta-' + nino.id">Terapeuta</label>
+        <select #terapeuta [id]="'terapeuta-' + nino.id">
+          <option value="">Elige un terapeuta</option>
+          @for (persona of terapeutas(); track persona._id) {
+            <option [value]="persona._id" [selected]="persona._id === nino.terapeuta">
+              {{ persona.nombre }}
+            </option>
+          }
+        </select>
+
+        <button type="button" (click)="asignar(nino, docente.value, terapeuta.value)">
+          Asignar
+        </button>
+      </article>
+    } @empty {
+      <p>Todos los niños ya tienen docente y terapeuta.</p>
+    }
+  </section>
+}
