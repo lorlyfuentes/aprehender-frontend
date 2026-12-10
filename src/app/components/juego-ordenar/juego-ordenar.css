@@ -1,0 +1,77 @@
+.progreso {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.escuchar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.altavoz {
+  width: 24px;
+  height: 24px;
+}
+
+.altavoz path:first-child {
+  fill: var(--tinta);
+}
+
+.altavoz path:last-child {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.casillas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  min-height: 56px;
+  padding: 0 14px;
+  background: var(--blanco);
+  border: 3px solid var(--tinta);
+  border-radius: 12px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 800;
+}
+
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ficha {
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: var(--crema);
+  font-size: clamp(20px, 4vw, 26px);
+}
+
+.ficha.usada {
+  opacity: 0.3;
+  box-shadow: none;
+  cursor: default;
+}
+
+.ficha.incorrecta {
+  background: var(--coral);
+}
+
+.siguiente {
+  margin-top: 20px;
+}

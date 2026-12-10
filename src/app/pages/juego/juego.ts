@@ -6,9 +6,10 @@ import { JuegoOpciones } from '../../components/juego-opciones/juego-opciones';
 import { JuegoCuaderno } from '../../components/juego-cuaderno/juego-cuaderno';
 import { JuegoGrid } from '../../components/juego-grid/juego-grid';
 import { JuegoArmar } from '../../components/juego-armar/juego-armar';
+import { JuegoOrdenar } from '../../components/juego-ordenar/juego-ordenar';
 
 @Component({
-  imports: [RouterLink, Nicoo, JuegoOpciones, JuegoCuaderno, JuegoGrid, JuegoArmar],
+  imports: [RouterLink, Nicoo, JuegoOpciones, JuegoCuaderno, JuegoGrid, JuegoArmar, JuegoOrdenar],
   selector: 'app-juego',
   styleUrl: './juego.css',
   templateUrl: './juego.html',
