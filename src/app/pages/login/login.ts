@@ -13,8 +13,13 @@ export class Login {
   correo = '';
   contrasena = '';
   error = signal('');
+  verContrasena = signal(false);
   private auth = inject(Auth);
   private router = inject(Router);
+
+  alternarContrasena() {
+    this.verContrasena.update((valor) => !valor);
+  }
 
   iniciarSesion() {
     this.error.set('');
