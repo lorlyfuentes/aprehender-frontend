@@ -8,6 +8,7 @@ import { MisNinos } from './pages/mis-ninos/mis-ninos';
 import { Semanas } from './pages/semanas/semanas';
 import { Juego } from './pages/juego/juego';
 import { AdminCuentas } from './pages/admin-cuentas/admin-cuentas';
+import { AdminAsignar } from './pages/admin-asignar/admin-asignar';
 import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
 
@@ -24,6 +25,7 @@ export const routes: Routes = [
       { path: 'ninos/:ninoId/semanas', component: Semanas },
       { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego },
       { path: 'admin/cuentas', component: AdminCuentas },
+      { path: 'admin/asignar', component: AdminAsignar },
       { path: 'ejercicios', component: Ejercicios },
       { path: 'ejercicios/nuevo', component: FormularioEjercicio },
       { path: 'ejercicios/:id/editar', component: FormularioEjercicio },

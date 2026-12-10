@@ -10,6 +10,12 @@ export interface Usuario {
   estadoCuenta?: string;
 }
 
+export interface Profesional {
+  _id: string;
+  nombre: string;
+  rol: string;
+}
+
 @Service()
 export class UsuariosService {
   private http = inject(HttpClient);
@@ -17,6 +23,10 @@ export class UsuariosService {
 
   listarPendientes() {
     return this.http.get<{ usuarios: Usuario[] }>(`${this.url}/pendientes`);
+  }
+
+  listarProfesionales() {
+    return this.http.get<{ profesionales: Profesional[] }>(`${this.url}/profesionales`);
   }
 
   activar(id: string) {

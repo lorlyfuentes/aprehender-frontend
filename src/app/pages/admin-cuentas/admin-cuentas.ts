@@ -1,8 +1,9 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Usuario, UsuariosService } from '../../services/usuarios';
+import { MenuAdmin } from '../../components/menu-admin/menu-admin';
 
 @Component({
-  imports: [],
+  imports: [MenuAdmin],
   selector: 'app-admin-cuentas',
   styleUrl: './admin-cuentas.css',
   templateUrl: './admin-cuentas.html',
