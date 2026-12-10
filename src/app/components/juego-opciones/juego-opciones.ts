@@ -1,5 +1,6 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { Ronda } from '../../services/juegos';
+import { VozService } from '../../services/voz';
 import { Nicoo } from '../nicoo/nicoo';
 
 @Component({
@@ -18,31 +19,13 @@ export class JuegoOpciones {
   mensaje = signal('Elige tu respuesta.');
   private intentos = 0;
   private errores = 0;
-  private vozGoogle: SpeechSynthesisVoice | undefined;
+  private voz = inject(VozService);
 
   ronda = computed(() => this.rondas()[this.indice()]);
   esUltima = computed(() => this.indice() === this.rondas().length - 1);
 
-  constructor() {
-    this.buscarVoz();
-    speechSynthesis.onvoiceschanged = () => this.buscarVoz();
-  }
-
-  private buscarVoz() {
-    this.vozGoogle = speechSynthesis
-      .getVoices()
-      .find((opcion) => opcion.lang.startsWith('es') && opcion.name.includes('Google'));
-  }
-
   escuchar(texto: string) {
-    speechSynthesis.cancel();
-    const voz = new SpeechSynthesisUtterance(texto);
-    voz.lang = 'es-ES';
-    voz.rate = 0.8;
-    if (this.vozGoogle) {
-      voz.voice = this.vozGoogle;
-    }
-    speechSynthesis.speak(voz);
+    this.voz.hablar(texto);
   }
 
   elegir(opcion: string) {
