@@ -14,6 +14,7 @@ export class Juego implements OnInit {
   juego = signal<JuegoDatos | null>(null);
   error = signal('');
   terminado = signal(false);
+  avisoGuardado = signal('');
   ninoId = '';
   private ruta = inject(ActivatedRoute);
   private juegosService = inject(JuegosService);
@@ -33,5 +34,20 @@ export class Juego implements OnInit {
 
   alTerminar(resultado: { intentos: number; errores: number }) {
     this.terminado.set(true);
+    const datos = this.juego();
+    if (!datos) {
+      return;
+    }
+    this.juegosService
+      .guardarResultado(datos._id, {
+        ninoId: this.ninoId,
+        intentos: resultado.intentos,
+        errores: resultado.errores,
+      })
+      .subscribe({
+        error: () => {
+          this.avisoGuardado.set('No pudimos guardar tu resultado esta vez.');
+        },
+      });
   }
 }

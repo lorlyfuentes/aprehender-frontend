@@ -14,6 +14,15 @@
         <app-nicoo class="nicoo" />
         <p class="bocadillo" aria-live="polite">¡Terminaste! Hiciste un gran trabajo.</p>
       </div>
+
+      @if (datos.cuaderno) {
+        <p class="cuaderno"><strong>En tu cuaderno:</strong> {{ datos.cuaderno }}</p>
+      }
+
+      @if (avisoGuardado()) {
+        <p class="aviso" aria-live="polite">{{ avisoGuardado() }}</p>
+      }
+
       <a class="boton volver" [routerLink]="['/ninos', ninoId, 'semanas']">Volver a mis semanas</a>
     } @else {
       <p class="consigna">{{ datos.consigna }}</p>

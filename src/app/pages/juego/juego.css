@@ -4,6 +4,21 @@
   line-height: 1.4;
 }
 
+.cuaderno {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  background: var(--crema);
+  border: 3px dashed var(--tinta);
+  border-radius: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.aviso {
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
 .volver {
   margin: 24px 0 0;
 }
