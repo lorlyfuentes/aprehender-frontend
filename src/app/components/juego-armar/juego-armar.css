@@ -1,0 +1,86 @@
+.progreso {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.palabra {
+  margin: 8px 0 16px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(36px, 8vw, 56px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.escuchar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.altavoz {
+  width: 24px;
+  height: 24px;
+}
+
+.altavoz path:first-child {
+  fill: var(--tinta);
+}
+
+.altavoz path:last-child {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.casillas {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(40px, 11vw, 56px);
+  height: clamp(52px, 13vw, 68px);
+  background: var(--blanco);
+  border: 3px solid var(--tinta);
+  border-radius: 12px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(28px, 7vw, 38px);
+  font-weight: 800;
+}
+
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ficha {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 16px;
+  background: var(--crema);
+  font-size: 32px;
+}
+
+.ficha.usada {
+  opacity: 0.3;
+  box-shadow: none;
+  cursor: default;
+}
+
+.ficha.incorrecta {
+  background: var(--coral);
+}
+
+.siguiente {
+  margin-top: 20px;
+}
