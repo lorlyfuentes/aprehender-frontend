@@ -37,6 +37,9 @@
         @case ('cuaderno') {
           <app-juego-cuaderno [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
         }
+        @case ('grid') {
+          <app-juego-grid [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
+        }
         @default {
           <div class="mascota">
             <app-nicoo class="nicoo" />

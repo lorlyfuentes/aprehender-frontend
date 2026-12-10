@@ -4,9 +4,10 @@ import { Juego as JuegoDatos, JuegosService } from '../../services/juegos';
 import { Nicoo } from '../../components/nicoo/nicoo';
 import { JuegoOpciones } from '../../components/juego-opciones/juego-opciones';
 import { JuegoCuaderno } from '../../components/juego-cuaderno/juego-cuaderno';
+import { JuegoGrid } from '../../components/juego-grid/juego-grid';
 
 @Component({
-  imports: [RouterLink, Nicoo, JuegoOpciones, JuegoCuaderno],
+  imports: [RouterLink, Nicoo, JuegoOpciones, JuegoCuaderno, JuegoGrid],
   selector: 'app-juego',
   styleUrl: './juego.css',
   templateUrl: './juego.html',
