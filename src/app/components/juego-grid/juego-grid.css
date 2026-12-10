@@ -1,8 +1,3 @@
-.progreso {
-  margin: 0 0 8px;
-  font-weight: 700;
-}
-
 .buscar {
   display: flex;
   align-items: center;
@@ -32,28 +27,6 @@
   line-height: 1.5;
 }
 
-.escuchar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.altavoz {
-  width: 24px;
-  height: 24px;
-}
-
-.altavoz path:first-child {
-  fill: var(--tinta);
-}
-
-.altavoz path:last-child {
-  fill: none;
-  stroke: var(--tinta);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
 .palabras {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -71,8 +44,4 @@
 .contador {
   margin: 16px 0 0;
   font-weight: 700;
-}
-
-.siguiente {
-  margin-top: 20px;
 }
