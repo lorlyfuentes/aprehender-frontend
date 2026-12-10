@@ -1,0 +1,22 @@
+<p class="progreso">Paso {{ indice() + 1 }} de {{ rondas().length }}</p>
+
+@if (ronda().texto; as texto) {
+  <p class="paso">{{ texto }}</p>
+
+  <button type="button" class="boton escuchar" (click)="escuchar(texto)">
+    <svg class="altavoz" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9h4l5-4v14l-5-4H4z" />
+      <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+    </svg>
+    Escuchar
+  </button>
+}
+
+<div class="mascota">
+  <app-nicoo class="nicoo" />
+  <p class="bocadillo">¡Tú puedes! Tómate tu tiempo.</p>
+</div>
+
+<button type="button" class="lo-hice" (click)="loHice()">
+  {{ esUltima() ? 'Terminar' : 'Lo hice' }}
+</button>
