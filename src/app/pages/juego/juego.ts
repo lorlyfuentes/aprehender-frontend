@@ -3,9 +3,10 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Juego as JuegoDatos, JuegosService } from '../../services/juegos';
 import { Nicoo } from '../../components/nicoo/nicoo';
 import { JuegoOpciones } from '../../components/juego-opciones/juego-opciones';
+import { JuegoCuaderno } from '../../components/juego-cuaderno/juego-cuaderno';
 
 @Component({
-  imports: [RouterLink, Nicoo, JuegoOpciones],
+  imports: [RouterLink, Nicoo, JuegoOpciones, JuegoCuaderno],
   selector: 'app-juego',
   styleUrl: './juego.css',
   templateUrl: './juego.html',
