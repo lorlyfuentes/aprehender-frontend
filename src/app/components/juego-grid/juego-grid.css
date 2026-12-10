@@ -1,0 +1,78 @@
+.progreso {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.buscar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 16px;
+  font-size: clamp(20px, 4vw, 24px);
+  font-weight: 700;
+}
+
+.letra-meta {
+  display: inline-block;
+  min-width: 60px;
+  padding: 0 14px;
+  background: var(--sol);
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.oracion {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.escuchar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.altavoz {
+  width: 24px;
+  height: 24px;
+}
+
+.altavoz path:first-child {
+  fill: var(--tinta);
+}
+
+.altavoz path:last-child {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.palabras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.palabras .opcion {
+  min-height: 64px;
+  padding: 8px 10px;
+  font-size: clamp(20px, 4vw, 24px);
+  letter-spacing: 0.03em;
+}
+
+.contador {
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
+.siguiente {
+  margin-top: 20px;
+}
