@@ -18,7 +18,10 @@
   <section>
     @for (semana of semanas(); track semana.numero) {
       @if (semana.numero <= semanaActual()) {
-        <article>
+        <article [class.actual]="semana.numero === semanaActual()">
+          @if (semana.numero === semanaActual()) {
+            <p class="etiqueta-actual">Esta semana</p>
+          }
           <h2>Semana {{ semana.numero }}</h2>
           <ul class="semana-juegos">
             @for (juego of semana.juegos; track juego._id) {

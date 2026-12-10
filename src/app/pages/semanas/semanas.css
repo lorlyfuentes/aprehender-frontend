@@ -24,6 +24,24 @@
   box-shadow: 0 0 0 var(--tinta);
 }
 
+.actual {
+  border-color: var(--sol);
+  outline: 4px solid var(--tinta);
+  outline-offset: -8px;
+}
+
+.etiqueta-actual {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 14px;
+  background: var(--menta);
+  border: 3px solid var(--tinta);
+  border-radius: 100px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
 .bloqueada {
   opacity: 0.6;
   box-shadow: none;
