@@ -15,7 +15,31 @@
     <input id="correo" type="email" name="correo" [(ngModel)]="correo" required />
 
     <label for="contrasena">Contraseña</label>
-    <input id="contrasena" type="password" name="contrasena" [(ngModel)]="contrasena" required minlength="8" />
+    <div class="campo-contrasena">
+      <input
+        id="contrasena"
+        [type]="verContrasena() ? 'text' : 'password'"
+        name="contrasena"
+        [(ngModel)]="contrasena"
+        required
+        minlength="8"
+      />
+      <button
+        type="button"
+        class="ver-contrasena"
+        [attr.aria-label]="verContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        [attr.aria-pressed]="verContrasena()"
+        (click)="alternarContrasena()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+          @if (verContrasena()) {
+            <path d="M4 4l16 16" />
+          }
+        </svg>
+      </button>
+    </div>
 
     <label for="rol">Soy</label>
     <select id="rol" name="rol" [(ngModel)]="rol">

@@ -17,7 +17,12 @@ export class Registro {
   rol = 'familia';
   error = signal('');
   exito = signal('');
+  verContrasena = signal(false);
   private auth = inject(Auth);
+
+  alternarContrasena() {
+    this.verContrasena.update((valor) => !valor);
+  }
 
   registrarse() {
     this.error.set('');

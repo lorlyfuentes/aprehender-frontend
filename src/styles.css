@@ -302,3 +302,47 @@ form + p {
 .siguiente {
   margin-top: 20px;
 }
+
+/* Campo de contraseña con el botón para verla */
+
+.campo-contrasena {
+  position: relative;
+  display: flex;
+}
+
+.campo-contrasena input {
+  flex: 1;
+  padding-right: 56px;
+}
+
+.ver-contrasena {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  transform: translateY(-50%);
+}
+
+.ver-contrasena:active {
+  box-shadow: none;
+  transform: translateY(-50%);
+}
+
+.ver-contrasena svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
