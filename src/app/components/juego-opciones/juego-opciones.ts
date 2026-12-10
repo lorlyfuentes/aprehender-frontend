@@ -18,20 +18,29 @@ export class JuegoOpciones {
   mensaje = signal('Elige tu respuesta.');
   private intentos = 0;
   private errores = 0;
+  private vozGoogle: SpeechSynthesisVoice | undefined;
 
   ronda = computed(() => this.rondas()[this.indice()]);
   esUltima = computed(() => this.indice() === this.rondas().length - 1);
+
+  constructor() {
+    this.buscarVoz();
+    speechSynthesis.onvoiceschanged = () => this.buscarVoz();
+  }
+
+  private buscarVoz() {
+    this.vozGoogle = speechSynthesis
+      .getVoices()
+      .find((opcion) => opcion.lang.startsWith('es') && opcion.name.includes('Google'));
+  }
 
   escuchar(texto: string) {
     speechSynthesis.cancel();
     const voz = new SpeechSynthesisUtterance(texto);
     voz.lang = 'es-ES';
     voz.rate = 0.8;
-    const vozGoogle = speechSynthesis
-      .getVoices()
-      .find((opcion) => opcion.lang.startsWith('es') && opcion.name.includes('Google'));
-    if (vozGoogle) {
-      voz.voice = vozGoogle;
+    if (this.vozGoogle) {
+      voz.voice = this.vozGoogle;
     }
     speechSynthesis.speak(voz);
   }
