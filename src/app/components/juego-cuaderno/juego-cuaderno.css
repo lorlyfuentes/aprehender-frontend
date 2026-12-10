@@ -1,0 +1,41 @@
+.progreso {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.paso {
+  margin: 8px 0 16px;
+  padding: 16px 20px;
+  background: var(--crema);
+  border: 3px dashed var(--tinta);
+  border-radius: 16px;
+  font-size: clamp(20px, 4vw, 24px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.escuchar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.altavoz {
+  width: 24px;
+  height: 24px;
+}
+
+.altavoz path:first-child {
+  fill: var(--tinta);
+}
+
+.altavoz path:last-child {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lo-hice {
+  margin-top: 20px;
+}
