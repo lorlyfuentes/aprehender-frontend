@@ -8,14 +8,26 @@
 } @else if (juego(); as datos) {
   <div class="caja">
     <h1>{{ datos.titulo }}</h1>
-    <p class="consigna">{{ datos.consigna }}</p>
 
-    @switch (datos.mecanica) {
-      @default {
-        <div class="mascota">
-          <app-nicoo class="nicoo" />
-          <p class="bocadillo">Este juego llega pronto.</p>
-        </div>
+    @if (terminado()) {
+      <div class="mascota">
+        <app-nicoo class="nicoo" />
+        <p class="bocadillo" aria-live="polite">¡Terminaste! Hiciste un gran trabajo.</p>
+      </div>
+      <a class="boton volver" [routerLink]="['/ninos', ninoId, 'semanas']">Volver a mis semanas</a>
+    } @else {
+      <p class="consigna">{{ datos.consigna }}</p>
+
+      @switch (datos.mecanica) {
+        @case ('opciones') {
+          <app-juego-opciones [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
+        }
+        @default {
+          <div class="mascota">
+            <app-nicoo class="nicoo" />
+            <p class="bocadillo">Este juego llega pronto.</p>
+          </div>
+        }
       }
     }
   </div>
