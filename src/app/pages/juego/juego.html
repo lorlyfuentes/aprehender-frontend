@@ -43,6 +43,9 @@
         @case ('armar') {
           <app-juego-armar [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
         }
+        @case ('ordenar') {
+          <app-juego-ordenar [rondas]="datos.rondas ?? []" (terminar)="alTerminar($event)" />
+        }
         @default {
           <div class="mascota">
             <app-nicoo class="nicoo" />
