@@ -1,0 +1,5 @@
+.consigna {
+  font-size: clamp(20px, 4vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+}

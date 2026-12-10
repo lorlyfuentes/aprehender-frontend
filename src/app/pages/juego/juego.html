@@ -1,0 +1,24 @@
+<a class="boton" [routerLink]="['/ninos', ninoId, 'semanas']"><span aria-hidden="true">←</span> Atrás</a>
+
+@if (error()) {
+  <div class="mascota">
+    <app-nicoo class="nicoo" />
+    <p class="bocadillo" aria-live="polite">{{ error() }}</p>
+  </div>
+} @else if (juego(); as datos) {
+  <div class="caja">
+    <h1>{{ datos.titulo }}</h1>
+    <p class="consigna">{{ datos.consigna }}</p>
+
+    @switch (datos.mecanica) {
+      @default {
+        <div class="mascota">
+          <app-nicoo class="nicoo" />
+          <p class="bocadillo">Este juego llega pronto.</p>
+        </div>
+      }
+    }
+  </div>
+} @else {
+  <p>Cargando juego...</p>
+}

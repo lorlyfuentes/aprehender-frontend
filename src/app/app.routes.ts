@@ -6,6 +6,7 @@ import { DetalleEjercicio } from './pages/detalle-ejercicio/detalle-ejercicio';
 import { FormularioEjercicio } from './pages/formulario-ejercicio/formulario-ejercicio';
 import { MisNinos } from './pages/mis-ninos/mis-ninos';
 import { Semanas } from './pages/semanas/semanas';
+import { Juego } from './pages/juego/juego';
 import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
 
@@ -20,6 +21,7 @@ export const routes: Routes = [
     children: [
       { path: 'mis-ninos', component: MisNinos },
       { path: 'ninos/:ninoId/semanas', component: Semanas },
+      { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego },
       { path: 'ejercicios', component: Ejercicios },
       { path: 'ejercicios/nuevo', component: FormularioEjercicio },
       { path: 'ejercicios/:id/editar', component: FormularioEjercicio },
