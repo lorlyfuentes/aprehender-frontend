@@ -1,0 +1,46 @@
+.semana-juegos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semana-juegos li {
+  padding: 10px 14px;
+  background: var(--crema);
+  border: 3px solid var(--tinta);
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.bloqueada {
+  opacity: 0.6;
+  box-shadow: none;
+  text-align: center;
+}
+
+.bloqueada p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.candado {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 8px auto;
+}
+
+.candado path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.candado rect {
+  fill: var(--sol);
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
