@@ -1,0 +1,41 @@
+<a class="boton" routerLink="/mis-ninos"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Mis semanas</h1>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <div class="mascota">
+    <app-nicoo class="nicoo" />
+    <p class="bocadillo" aria-live="polite">{{ error() }}</p>
+  </div>
+} @else {
+  <div class="mascota">
+    <app-nicoo class="nicoo" />
+    <p class="bocadillo">Nivel {{ nivel() }}. ¡Estás en la semana {{ semanaActual() }}! Elige un juego.</p>
+  </div>
+
+  <section>
+    @for (semana of semanas(); track semana.numero) {
+      @if (semana.numero <= semanaActual()) {
+        <article>
+          <h2>Semana {{ semana.numero }}</h2>
+          <ul class="semana-juegos">
+            @for (juego of semana.juegos; track juego._id) {
+              <li>{{ juego.titulo }}</li>
+            }
+          </ul>
+        </article>
+      } @else {
+        <article class="bloqueada">
+          <h2>Semana {{ semana.numero }}</h2>
+          <svg class="candado" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+          </svg>
+          <p>Se abre pronto</p>
+        </article>
+      }
+    }
+  </section>
+}
