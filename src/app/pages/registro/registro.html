@@ -1,22 +1,35 @@
 <h1>Crear cuenta</h1>
 
-<form (ngSubmit)="registrarse()">
-  <label for="nombre">Nombre</label>
-  <input id="nombre" type="text" name="nombre" [(ngModel)]="nombre" required />
+@if (exito()) {
+  <div class="mascota">
+    <app-nicoo class="nicoo" />
+    <p class="bocadillo" aria-live="polite">{{ exito() }}</p>
+  </div>
+  <a class="boton boton-uva ir-login" routerLink="/login">Ir a iniciar sesión</a>
+} @else {
+  <form (ngSubmit)="registrarse()">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" name="nombre" [(ngModel)]="nombre" required />
 
-  <label for="correo">Correo</label>
-  <input id="correo" type="email" name="correo" [(ngModel)]="correo" required />
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" name="correo" [(ngModel)]="correo" required />
 
-  <label for="contrasena">Contraseña</label>
-  <input id="contrasena" type="password" name="contrasena" [(ngModel)]="contrasena" required minlength="8" />
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" type="password" name="contrasena" [(ngModel)]="contrasena" required minlength="8" />
 
-  <label for="rol">Soy</label>
-  <select id="rol" name="rol" [(ngModel)]="rol">
-    <option value="familia">Familia</option>
-    <option value="docente">Docente</option>
-  </select>
+    <label for="rol">Soy</label>
+    <select id="rol" name="rol" [(ngModel)]="rol">
+      <option value="familia">Familia</option>
+      <option value="docente">Docente</option>
+      <option value="terapeuta">Terapeuta</option>
+    </select>
 
-  <button type="submit">Registrarme</button>
-</form>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
 
-<p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+    <button type="submit">Registrarme</button>
+  </form>
+
+  <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+}
