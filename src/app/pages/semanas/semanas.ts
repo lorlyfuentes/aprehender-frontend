@@ -37,7 +37,11 @@ export class Semanas implements OnInit {
         this.cargando.set(false);
       },
       error: (respuesta) => {
-        this.error.set(respuesta.error?.mensaje ?? 'No se pudieron cargar las semanas.');
+        if (respuesta.status === 404) {
+          this.error.set('Todavía no tienes semanas de juego. Pídele a un adulto que te ayude.');
+        } else {
+          this.error.set(respuesta.error?.mensaje ?? 'No se pudieron cargar las semanas.');
+        }
         this.cargando.set(false);
       },
     });
