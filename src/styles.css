@@ -381,3 +381,36 @@ button,
     display: none !important;
   }
 }
+
+/* Menú de navegación dentro de la barra del marco */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.menu a {
+  padding: 6px 16px;
+  border-radius: 100px;
+  color: var(--tinta);
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: var(--crema);
+}
+
+.menu a.activo {
+  background: var(--uva);
+  color: var(--blanco);
+}
+
+@media print {
+  .marco-encabezado {
+    box-shadow: none;
+  }
+}
