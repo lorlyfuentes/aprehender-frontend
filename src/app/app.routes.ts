@@ -10,6 +10,7 @@ import { Juego } from './pages/juego/juego';
 import { AdminCuentas } from './pages/admin-cuentas/admin-cuentas';
 import { AdminAsignar } from './pages/admin-asignar/admin-asignar';
 import { NinosAsignados } from './pages/ninos-asignados/ninos-asignados';
+import { MisDatos } from './pages/mis-datos/mis-datos';
 import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
 
@@ -23,6 +24,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'mis-ninos', component: MisNinos },
+      { path: 'mis-datos', component: MisDatos },
       { path: 'ninos/:ninoId/semanas', component: Semanas },
       { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego },
       { path: 'ninos-asignados', component: NinosAsignados },

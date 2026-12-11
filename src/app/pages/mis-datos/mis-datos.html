@@ -1,0 +1,113 @@
+<a class="boton" routerLink="/mis-ninos"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Mis datos</h1>
+
+@if (mensaje()) {
+  <p class="aviso-exito" aria-live="polite">{{ mensaje() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (acudiente(); as datos) {
+  <div class="caja">
+    <dl class="datos">
+      <dt>Nombre</dt>
+      <dd>{{ datos.nombres }} {{ datos.apellidos }}</dd>
+
+      <dt>Documento</dt>
+      <dd>
+        {{ textoDe(tiposDocumento, datos.tipoDocumento) }}
+        <span class="numero">{{ datos.numeroDocumento }}</span>
+      </dd>
+
+      <dt>Parentesco</dt>
+      <dd>{{ textoDe(parentescos, datos.parentesco) }}</dd>
+
+      <dt>Celular</dt>
+      <dd><span class="numero">{{ datos.celular }}</span></dd>
+
+      <dt>Ciudad</dt>
+      <dd>{{ datos.ciudad }}</dd>
+
+      <dt>Representante legal del niño</dt>
+      <dd>{{ datos.autorizacion?.esRepresentanteLegal ? 'Sí' : 'No' }}</dd>
+
+      <dt>Autorización de datos</dt>
+      <dd>Aceptada</dd>
+    </dl>
+  </div>
+} @else {
+  <p class="explicacion">Completa tus datos como acudiente. Los guardamos encriptados.</p>
+
+  <form (ngSubmit)="guardar()">
+    <label for="tipoDocumento">Tipo de documento</label>
+    <select id="tipoDocumento" name="tipoDocumento" [(ngModel)]="tipoDocumento" required>
+      <option value="" disabled>Elige una opción</option>
+      @for (opcion of tiposDocumento; track opcion.valor) {
+        <option [value]="opcion.valor">{{ opcion.texto }}</option>
+      }
+    </select>
+
+    <label for="numeroDocumento">Número de documento</label>
+    <input id="numeroDocumento" type="text" name="numeroDocumento" [(ngModel)]="numeroDocumento" required />
+
+    <label for="nombres">Nombres</label>
+    <input id="nombres" type="text" name="nombres" [(ngModel)]="nombres" required />
+
+    <label for="apellidos">Apellidos</label>
+    <input id="apellidos" type="text" name="apellidos" [(ngModel)]="apellidos" required />
+
+    <label for="parentesco">Parentesco con el niño</label>
+    <select id="parentesco" name="parentesco" [(ngModel)]="parentesco" required>
+      <option value="" disabled>Elige una opción</option>
+      @for (opcion of parentescos; track opcion.valor) {
+        <option [value]="opcion.valor">{{ opcion.texto }}</option>
+      }
+    </select>
+
+    <label for="celular">Celular</label>
+    <input
+      id="celular"
+      type="tel"
+      name="celular"
+      [(ngModel)]="celular"
+      required
+      aria-describedby="ayuda-celular"
+    />
+    <p class="ayuda" id="ayuda-celular">
+      Escribe los <span class="numero">10</span> números, por ejemplo
+      <span class="numero">3001234567</span>.
+    </p>
+
+    <label for="ciudad">Ciudad</label>
+    <input id="ciudad" type="text" name="ciudad" [(ngModel)]="ciudad" required />
+
+    <label class="casilla">
+      <input type="checkbox" name="esRepresentanteLegal" [(ngModel)]="esRepresentanteLegal" />
+      Declaro que soy el representante legal del niño.
+    </label>
+    <p class="ayuda">Solo la madre, el padre o el tutor(a) legal pueden registrar a un niño.</p>
+
+    <div class="autorizacion">
+      <p>
+        <strong>Autorización de tratamiento de datos personales.</strong>
+        Autorizo a ¡¡Seguimos Aprehendiendo!! a guardar y usar mis datos personales (documento,
+        nombres, apellidos, parentesco, celular y ciudad) para crear y administrar mi cuenta de
+        familia y para comunicarme sobre el acompañamiento de mi hijo o hija. Mis datos se guardan
+        encriptados. Sé que puedo conocer, actualizar y corregir mis datos, pedir que se borren o
+        retirar esta autorización cuando quiera, como lo establece la Ley
+        <span class="numero">1581</span> de <span class="numero">2012</span>.
+      </p>
+      <label class="casilla">
+        <input type="checkbox" name="aceptaAutorizacion" [(ngModel)]="aceptaAutorizacion" />
+        Acepto la autorización de tratamiento de datos personales.
+      </label>
+    </div>
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit">Guardar mis datos</button>
+  </form>
+}
