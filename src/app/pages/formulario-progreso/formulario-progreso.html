@@ -1,0 +1,79 @@
+<a class="boton" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Registrar progreso</h1>
+<p class="explicacion">Anota los intentos y errores que observaste en un tipo de dificultad.</p>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <form (ngSubmit)="guardar()">
+    <label for="fecha">Fecha</label>
+    <input id="fecha" type="date" name="fecha" class="fecha" [(ngModel)]="fecha" [max]="hoy" required />
+
+    <label for="tipoError">Tipo de error</label>
+    <select id="tipoError" name="tipoError" [(ngModel)]="tipoError" required>
+      <option value="" disabled>Elige una opción</option>
+      @for (opcion of tiposError; track opcion.valor) {
+        <option [value]="opcion.valor">{{ opcion.texto }}</option>
+      }
+    </select>
+
+    <div class="numeros">
+      <div class="campo">
+        <label for="intentos">Intentos</label>
+        <input
+          id="intentos"
+          type="number"
+          name="intentos"
+          class="numero"
+          min="1"
+          [(ngModel)]="intentos"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label for="errores">Errores</label>
+        <input
+          id="errores"
+          type="number"
+          name="errores"
+          class="numero"
+          min="0"
+          [(ngModel)]="errores"
+          required
+        />
+      </div>
+    </div>
+    <p class="ayuda">Los errores no pueden ser más que los intentos.</p>
+
+    <label for="sesionId">Sesión (opcional)</label>
+    <select id="sesionId" name="sesionId" [(ngModel)]="sesionId">
+      <option value="">Sin sesión</option>
+      @for (sesion of sesiones(); track sesion.id) {
+        <option [value]="sesion.id">
+          {{ sesion.fecha | date: 'dd/MM/yyyy' : 'UTC' }} · {{ sesion.resultados }}
+        </option>
+      }
+    </select>
+
+    <label for="nota">Nota (opcional)</label>
+    <textarea
+      id="nota"
+      name="nota"
+      class="caja-texto"
+      rows="3"
+      [(ngModel)]="nota"
+      aria-describedby="ayuda-nota"
+    ></textarea>
+    <p class="ayuda" id="ayuda-nota">Escribe lo que observaste. No escribas diagnósticos.</p>
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Guardando...' : 'Registrar progreso' }}
+    </button>
+  </form>
+}
