@@ -3,6 +3,12 @@
   <p class="marco-nombre">¡¡Seguimos Aprehendiendo!!</p>
 </header>
 
+@if (rol === 'admin') {
+  <app-menu-admin />
+} @else if (rol === 'docente' || rol === 'terapeuta') {
+  <app-menu-profesional />
+}
+
 <main>
   <router-outlet />
 </main>

@@ -1,10 +1,9 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { NinoSinAsignar, NinosService } from '../../services/ninos';
 import { Profesional, UsuariosService } from '../../services/usuarios';
-import { MenuAdmin } from '../../components/menu-admin/menu-admin';
 
 @Component({
-  imports: [MenuAdmin],
+  imports: [],
   selector: 'app-admin-asignar',
   styleUrl: './admin-asignar.css',
   templateUrl: './admin-asignar.html',
