@@ -1,0 +1,16 @@
+.explicacion {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.etiqueta-grado {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 14px;
+  background: var(--menta);
+  border: 3px solid var(--tinta);
+  border-radius: 100px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}

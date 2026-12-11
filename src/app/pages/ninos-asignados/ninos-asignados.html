@@ -1,0 +1,26 @@
+<h1>Mis niños asignados</h1>
+<p class="explicacion">Estos son los niños que acompañas.</p>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else {
+  <section>
+    @for (nino of ninos(); track nino.id) {
+      <article>
+        <p class="etiqueta-grado">{{ nombreGrado[nino.grado] }}</p>
+        <h2>{{ nino.nombres }} {{ nino.apellidos }}</h2>
+        <p>
+          Nació el
+          <span class="fecha">{{ nino.fechaNacimiento | date: 'dd/MM/yyyy' : 'UTC' }}</span>
+        </p>
+        @if (nino.colegio) {
+          <p>Colegio: {{ nino.colegio }}</p>
+        }
+      </article>
+    } @empty {
+      <p>Todavía no tienes niños asignados. El administrador te los asignará.</p>
+    }
+  </section>
+}
