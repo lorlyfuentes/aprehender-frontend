@@ -1,0 +1,70 @@
+<a class="boton" routerLink="/mis-ninos"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Pagar el plan</h1>
+
+@if (enviado()) {
+  <p class="aviso-exito" aria-live="polite">¡Recibimos los datos de tu pago!</p>
+  <div class="caja">
+    <p>Valor del plan: <span class="numero">$ {{ montoReportado() }}</span></p>
+    <p>
+      Tu pago quedó pendiente de revisión. Cuando el equipo lo confirme, tu familia podrá ver todos
+      los ejercicios del plan.
+    </p>
+  </div>
+  <a class="boton" routerLink="/mis-ninos">Ir a Mis niños</a>
+} @else {
+  <div class="caja">
+    <h2>Plan acompañado</h2>
+    <p>
+      Pago mensual. Incluye todos los ejercicios, plan de mejoramiento, una sesión guiada cada semana
+      con docente o terapeuta, sesiones en casa, y las sesiones y el progreso visibles para la familia.
+    </p>
+  </div>
+
+  <p class="explicacion">
+    Cuando hagas el pago, escribe aquí los datos del comprobante. Revisamos el pago y activamos tu plan.
+  </p>
+  <p class="aviso-prueba">Pago simulado para la entrega del proyecto: no se mueve dinero real.</p>
+
+  <form (ngSubmit)="reportar()">
+    <label for="medioPago">Medio de pago</label>
+    <select id="medioPago" name="medioPago" [(ngModel)]="medioPago" required>
+      <option value="" disabled>Elige una opción</option>
+      @for (opcion of mediosPago; track opcion.valor) {
+        <option [value]="opcion.valor">{{ opcion.texto }}</option>
+      }
+    </select>
+
+    <label for="referencia">Número de referencia</label>
+    <input
+      id="referencia"
+      type="text"
+      name="referencia"
+      class="numero"
+      maxlength="40"
+      [(ngModel)]="referencia"
+      required
+      aria-describedby="ayuda-referencia"
+    />
+    <p class="ayuda" id="ayuda-referencia">Es el número que aparece en tu comprobante de pago.</p>
+
+    <label for="fechaPago">Fecha del pago</label>
+    <input
+      id="fechaPago"
+      type="date"
+      name="fechaPago"
+      class="fecha"
+      [(ngModel)]="fechaPago"
+      [max]="hoy"
+      required
+    />
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Enviando...' : 'Enviar datos del pago' }}
+    </button>
+  </form>
+}

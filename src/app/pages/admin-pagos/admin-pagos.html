@@ -1,0 +1,56 @@
+<h1>Pagos pendientes</h1>
+<p class="explicacion">Antes de aprobar, revisa en el banco que el dinero llegó con esa referencia.</p>
+
+@if (mensaje()) {
+  <p class="aviso-exito" aria-live="polite">{{ mensaje() }}</p>
+}
+
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <section>
+    @for (pago of pagos(); track pago._id) {
+      <article>
+        <p class="etiqueta-medio">{{ nombreMedio[pago.medioPago] ?? pago.medioPago }}</p>
+        <h2>{{ pago.familia?.nombre ?? 'Familia' }}</h2>
+        <p class="correo">{{ pago.familia?.correo }}</p>
+
+        <dl class="datos-pago">
+          <dt>Valor</dt>
+          <dd><span class="numero">$ {{ formatoPesos(pago.monto) }}</span></dd>
+
+          <dt>Referencia</dt>
+          <dd><span class="numero">{{ pago.referencia }}</span></dd>
+
+          <dt>Fecha del pago</dt>
+          <dd><span class="fecha">{{ pago.fechaPago | date: 'dd/MM/yyyy' : 'UTC' }}</span></dd>
+        </dl>
+
+        @if (rechazandoId() === pago._id) {
+          <label class="motivo-etiqueta" [attr.for]="'motivo-' + pago._id">Motivo del rechazo</label>
+          <textarea class="motivo-caja" [id]="'motivo-' + pago._id" rows="3" [(ngModel)]="motivoRechazo"></textarea>
+
+          @if (errorRechazo()) {
+            <p role="alert">{{ errorRechazo() }}</p>
+          }
+
+          <div class="acciones">
+            <button type="button" (click)="confirmarRechazo(pago)">Confirmar rechazo</button>
+            <button type="button" class="secundario" (click)="cancelarRechazo()">Cancelar</button>
+          </div>
+        } @else {
+          <div class="acciones">
+            <button type="button" (click)="aprobar(pago)">Aprobar</button>
+            <button type="button" class="secundario" (click)="empezarRechazo(pago)">Rechazar</button>
+          </div>
+        }
+      </article>
+    } @empty {
+      <p>No hay pagos pendientes.</p>
+    }
+  </section>
+}

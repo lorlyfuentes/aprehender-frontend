@@ -9,9 +9,11 @@ import { Semanas } from './pages/semanas/semanas';
 import { Juego } from './pages/juego/juego';
 import { AdminCuentas } from './pages/admin-cuentas/admin-cuentas';
 import { AdminAsignar } from './pages/admin-asignar/admin-asignar';
+import { AdminPagos } from './pages/admin-pagos/admin-pagos';
 import { NinosAsignados } from './pages/ninos-asignados/ninos-asignados';
 import { MisDatos } from './pages/mis-datos/mis-datos';
 import { RegistrarNino } from './pages/registrar-nino/registrar-nino';
+import { PagarPlan } from './pages/pagar-plan/pagar-plan';
 import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
 
@@ -27,11 +29,13 @@ export const routes: Routes = [
       { path: 'mis-ninos', component: MisNinos },
       { path: 'mis-datos', component: MisDatos },
       { path: 'registrar-nino', component: RegistrarNino },
+      { path: 'pagar-plan', component: PagarPlan },
       { path: 'ninos/:ninoId/semanas', component: Semanas },
       { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego },
       { path: 'ninos-asignados', component: NinosAsignados },
       { path: 'admin/cuentas', component: AdminCuentas },
       { path: 'admin/asignar', component: AdminAsignar },
+      { path: 'admin/pagos', component: AdminPagos },
       { path: 'ejercicios', component: Ejercicios },
       { path: 'ejercicios/nuevo', component: FormularioEjercicio },
       { path: 'ejercicios/:id/editar', component: FormularioEjercicio },
