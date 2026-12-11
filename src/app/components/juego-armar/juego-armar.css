@@ -9,8 +9,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(30px, 9vw, 56px);
-  height: clamp(48px, 13vw, 68px);
+  flex: 0 1 56px;
+  min-width: 0;
+  height: 56px;
   background: var(--blanco);
   border: 3px solid var(--tinta);
   border-radius: 12px;
