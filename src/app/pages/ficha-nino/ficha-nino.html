@@ -120,6 +120,31 @@
     </section>
   }
 
+  @if (plan()) {
+    <section class="bloque" aria-labelledby="titulo-informes">
+      <div class="encabezado">
+        <h2 id="titulo-informes">Informes</h2>
+        <a class="boton" [routerLink]="['/ninos', ninoId, 'informes', 'nuevo']">Crear informe</a>
+      </div>
+
+      @for (informe of informes(); track informe.id) {
+        <article class="caja informe">
+          <p class="etiqueta">{{ nombreTipoInforme[informe.tipo] ?? informe.tipo }}</p>
+          <h3>
+            Del <span class="fecha">{{ informe.periodoInicio | date: 'dd/MM/yyyy' : 'UTC' }}</span>
+            al <span class="fecha">{{ informe.periodoFin | date: 'dd/MM/yyyy' : 'UTC' }}</span>
+          </h3>
+          @if (informe.elaboradoPor) {
+            <p class="quien">Elaborado por {{ informe.elaboradoPor.nombre }}</p>
+          }
+          <a class="boton" [routerLink]="['/ninos', ninoId, 'informes', informe.id]">Ver informe</a>
+        </article>
+      } @empty {
+        <p>Todavía no hay informes.</p>
+      }
+    </section>
+  }
+
   <section class="bloque" aria-labelledby="titulo-progreso">
     <div class="encabezado">
       <h2 id="titulo-progreso">Progreso por tipo de error</h2>

@@ -1,0 +1,129 @@
+.encabezado-documento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.encabezado-documento h1 {
+  margin: 0;
+}
+
+.documento {
+  padding: 28px 24px;
+  background: var(--blanco);
+  border: 4px solid var(--tinta);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--tinta);
+}
+
+.documento h1 {
+  font-size: clamp(28px, 5vw, 38px);
+  text-shadow: none;
+}
+
+.documento h2 {
+  margin: 24px 0 8px;
+  font-size: 22px;
+}
+
+.documento p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.datos dt {
+  font-weight: 700;
+}
+
+.datos dd {
+  margin: 0;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 12px;
+  border: 2px solid var(--tinta);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla th {
+  background: var(--crema);
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.avance {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 2px solid var(--tinta);
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.avance-logrado {
+  background: var(--menta);
+}
+
+.avance-en_proceso {
+  background: var(--sol);
+}
+
+.avance-sin_avance {
+  background: var(--coral);
+}
+
+.recomendacion {
+  display: inline-block;
+  padding: 4px 16px;
+  background: var(--menta);
+  border: 3px solid var(--tinta);
+  border-radius: 100px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 800;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+@media (max-width: 560px) {
+  .datos {
+    grid-template-columns: 1fr;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: 8px;
+  }
+}
+
+@media print {
+  .no-imprimir {
+    display: none;
+  }
+
+  .documento {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+}

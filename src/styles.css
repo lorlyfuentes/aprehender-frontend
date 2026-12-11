@@ -357,3 +357,27 @@ form + p {
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+
+/* Botones y enlaces con forma de botón del mismo tamaño */
+
+button,
+.boton {
+  padding: 8px 22px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Impresión: el informe se guarda como PDF sin menú ni botones */
+
+@media print {
+  body {
+    padding: 0;
+    background: #ffffff;
+  }
+
+  app-menu-admin,
+  app-menu-profesional,
+  .marco-pie {
+    display: none !important;
+  }
+}

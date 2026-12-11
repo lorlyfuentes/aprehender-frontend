@@ -1,0 +1,121 @@
+<a class="boton" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Crear informe</h1>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <form (ngSubmit)="guardar()">
+    <label for="tipo">Tipo de informe</label>
+    <select id="tipo" name="tipo" [(ngModel)]="tipo">
+      <option value="seguimiento">Seguimiento (cada 4 semanas)</option>
+      <option value="final">Final (al terminar el trimestre)</option>
+    </select>
+
+    <div class="fechas">
+      <div class="campo">
+        <label for="periodoInicio">Desde</label>
+        <input
+          id="periodoInicio"
+          type="date"
+          name="periodoInicio"
+          class="fecha"
+          [(ngModel)]="periodoInicio"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label for="periodoFin">Hasta</label>
+        <input
+          id="periodoFin"
+          type="date"
+          name="periodoFin"
+          class="fecha"
+          [(ngModel)]="periodoFin"
+          [min]="periodoInicio"
+          required
+        />
+      </div>
+    </div>
+
+    <fieldset class="grupo">
+      <legend>Avance de los objetivos</legend>
+
+      @for (objetivo of avanceObjetivos; track $index) {
+        <div class="objetivo">
+          <p class="objetivo-texto">{{ objetivo.descripcion }}</p>
+
+          <label [attr.for]="'avance-' + $index">Avance</label>
+          <select
+            [id]="'avance-' + $index"
+            [name]="'avance-' + $index"
+            [(ngModel)]="objetivo.avance"
+            required
+          >
+            <option value="" disabled>Elige una opción</option>
+            @for (opcion of avances; track opcion.valor) {
+              <option [value]="opcion.valor">{{ opcion.texto }}</option>
+            }
+          </select>
+
+          <label [attr.for]="'comentario-' + $index">Comentario (opcional)</label>
+          <input
+            [id]="'comentario-' + $index"
+            type="text"
+            [name]="'comentario-' + $index"
+            [(ngModel)]="objetivo.comentario"
+          />
+        </div>
+      }
+    </fieldset>
+
+    <label for="queMejoro">Qué mejoró</label>
+    <textarea
+      id="queMejoro"
+      name="queMejoro"
+      class="caja-texto"
+      rows="3"
+      [(ngModel)]="queMejoro"
+      required
+    ></textarea>
+
+    <label for="queFalta">Qué falta</label>
+    <textarea
+      id="queFalta"
+      name="queFalta"
+      class="caja-texto"
+      rows="3"
+      [(ngModel)]="queFalta"
+      required
+    ></textarea>
+
+    <label for="ajustes">Ajustes al plan (opcional)</label>
+    <textarea id="ajustes" name="ajustes" class="caja-texto" rows="3" [(ngModel)]="ajustes"></textarea>
+
+    @if (tipo === 'final') {
+      <label for="recomendacion">Recomendación para el siguiente nivel</label>
+      <select
+        id="recomendacion"
+        name="recomendacionSiguienteNivel"
+        [(ngModel)]="recomendacionSiguienteNivel"
+        required
+      >
+        <option value="" disabled>Elige una opción</option>
+        @for (nivel of niveles; track nivel) {
+          <option [value]="nivel">{{ nivel }}</option>
+        }
+      </select>
+    }
+
+    <p class="ayuda">Escribe lo que observaste en las actividades. No escribas diagnósticos.</p>
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Guardando...' : 'Guardar informe' }}
+    </button>
+  </form>
+}

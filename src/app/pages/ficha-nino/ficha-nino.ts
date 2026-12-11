@@ -6,6 +6,7 @@ import { NinoAsignado, NinosService } from '../../services/ninos';
 import { Plan, PlanesService } from '../../services/planes';
 import { Sesion, SesionesService } from '../../services/sesiones';
 import { ProgresoService, ResumenProgreso, TIPOS_ERROR } from '../../services/progreso';
+import { Informe, InformesService } from '../../services/informes';
 
 @Component({
   imports: [DatePipe, RouterLink],
@@ -19,6 +20,7 @@ export class FichaNino implements OnInit {
   private planesService = inject(PlanesService);
   private sesionesService = inject(SesionesService);
   private progresoService = inject(ProgresoService);
+  private informesService = inject(InformesService);
 
   ninoId = this.ruta.snapshot.paramMap.get('ninoId') ?? '';
 
@@ -26,6 +28,7 @@ export class FichaNino implements OnInit {
   plan = signal<Plan | null>(null);
   sinPlan = signal(false);
   sesiones = signal<Sesion[]>([]);
+  informes = signal<Informe[]>([]);
   resumen = signal<ResumenProgreso[]>([]);
   cargando = signal(true);
   error = signal('');
@@ -53,6 +56,11 @@ export class FichaNino implements OnInit {
     presencial: 'Presencial',
   };
 
+  nombreTipoInforme: Record<string, string> = {
+    seguimiento: 'Seguimiento',
+    final: 'Final',
+  };
+
   ngOnInit() {
     this.cargarNino();
     this.cargarPlan();
@@ -74,6 +82,7 @@ export class FichaNino implements OnInit {
         this.sinPlan.set(false);
         this.cargando.set(false);
         this.cargarSesiones(respuesta.plan.id);
+        this.cargarInformes(respuesta.plan.id);
       },
       error: (respuesta: HttpErrorResponse) => {
         if (respuesta.status === 404) {
@@ -89,6 +98,12 @@ export class FichaNino implements OnInit {
   cargarSesiones(planId: string) {
     this.sesionesService.listarDelPlan(planId).subscribe({
       next: (respuesta) => this.sesiones.set(respuesta.sesiones),
+    });
+  }
+
+  cargarInformes(planId: string) {
+    this.informesService.listarDelPlan(planId).subscribe({
+      next: (respuesta) => this.informes.set(respuesta.informes),
     });
   }
 
@@ -123,6 +138,7 @@ export class FichaNino implements OnInit {
       next: () => {
         this.plan.set(null);
         this.sesiones.set([]);
+        this.informes.set([]);
         this.sinPlan.set(true);
         this.confirmandoFinalizar.set(false);
         this.mensaje.set('El plan quedó finalizado. Ya puedes crear uno nuevo.');

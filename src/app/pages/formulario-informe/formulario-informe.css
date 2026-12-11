@@ -1,0 +1,78 @@
+.ayuda {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+.fechas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo input {
+  width: 100%;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 12px 16px 16px;
+  background: var(--crema);
+  border: 3px dashed var(--tinta);
+  border-radius: 16px;
+}
+
+.grupo legend {
+  padding: 0 8px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.objetivo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--tinta);
+}
+
+.objetivo:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.objetivo-texto {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
+.objetivo input,
+.objetivo select {
+  background: var(--blanco);
+}
+
+.caja-texto {
+  padding: 12px;
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--crema);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 18px;
+  resize: vertical;
+}
+
+@media (max-width: 360px) {
+  .fechas {
+    grid-template-columns: 1fr;
+  }
+}
