@@ -13,6 +13,7 @@ import { AdminPagos } from './pages/admin-pagos/admin-pagos';
 import { NinosAsignados } from './pages/ninos-asignados/ninos-asignados';
 import { FichaNino } from './pages/ficha-nino/ficha-nino';
 import { FormularioPlan } from './pages/formulario-plan/formulario-plan';
+import { FormularioSesion } from './pages/formulario-sesion/formulario-sesion';
 import { MisDatos } from './pages/mis-datos/mis-datos';
 import { RegistrarNino } from './pages/registrar-nino/registrar-nino';
 import { PagarPlan } from './pages/pagar-plan/pagar-plan';
@@ -37,6 +38,7 @@ export const routes: Routes = [
       { path: 'ninos/:ninoId/ficha', component: FichaNino },
       { path: 'ninos/:ninoId/plan/nuevo', component: FormularioPlan },
       { path: 'ninos/:ninoId/plan/editar', component: FormularioPlan, data: { modo: 'editar' } },
+      { path: 'ninos/:ninoId/sesiones/nueva', component: FormularioSesion },
       { path: 'ninos-asignados', component: NinosAsignados },
       { path: 'admin/cuentas', component: AdminCuentas },
       { path: 'admin/asignar', component: AdminAsignar },
