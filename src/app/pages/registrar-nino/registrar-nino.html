@@ -1,0 +1,117 @@
+<a class="boton" routerLink="/mis-ninos"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Registrar un niño</h1>
+
+@switch (estado()) {
+  @case ('cargando') {
+    <p>Cargando...</p>
+  }
+
+  @case ('sin-datos') {
+    <div class="caja">
+      <p>Antes de registrar a un niño, completa tus datos como acudiente.</p>
+      <a class="boton" routerLink="/mis-datos">Ir a Mis datos</a>
+    </div>
+  }
+
+  @case ('no-representante') {
+    <div class="caja">
+      <p>
+        Solo la madre, el padre o el tutor(a) legal del niño pueden registrarlo. Pídele a su
+        representante legal que cree su cuenta de familia y lo registre.
+      </p>
+    </div>
+  }
+
+  @case ('falla') {
+    <p role="alert">No pudimos revisar tus datos. Intenta de nuevo más tarde.</p>
+  }
+
+  @case ('registrado') {
+    <p class="aviso-exito" aria-live="polite">¡Listo! Registramos a {{ nombreRegistrado() }}.</p>
+    <p class="explicacion">El equipo le asignará un docente y un terapeuta.</p>
+    <div class="acciones">
+      <a class="boton" routerLink="/mis-ninos">Ir a Mis niños</a>
+      <button type="button" (click)="registrarOtro()">Registrar otro niño</button>
+    </div>
+  }
+
+  @default {
+    <p class="explicacion">Completa los datos del niño. Los guardamos encriptados.</p>
+
+    <form (ngSubmit)="registrar()">
+      <label for="tipoDocumento">Tipo de documento</label>
+      <select id="tipoDocumento" name="tipoDocumento" [(ngModel)]="tipoDocumento" required>
+        <option value="" disabled>Elige una opción</option>
+        @for (opcion of tiposDocumento; track opcion.valor) {
+          <option [value]="opcion.valor">{{ opcion.texto }}</option>
+        }
+      </select>
+
+      <label for="numeroDocumento">Número de documento</label>
+      <input
+        id="numeroDocumento"
+        type="text"
+        name="numeroDocumento"
+        class="numero"
+        [(ngModel)]="numeroDocumento"
+        required
+        aria-describedby="ayuda-documento"
+      />
+      <p class="ayuda" id="ayuda-documento">Escribe solo números y letras, sin puntos ni espacios.</p>
+
+      <label for="nombres">Nombres</label>
+      <input id="nombres" type="text" name="nombres" [(ngModel)]="nombres" required />
+
+      <label for="apellidos">Apellidos</label>
+      <input id="apellidos" type="text" name="apellidos" [(ngModel)]="apellidos" required />
+
+      <label for="fechaNacimiento">Fecha de nacimiento</label>
+      <input
+        id="fechaNacimiento"
+        type="date"
+        name="fechaNacimiento"
+        class="fecha"
+        [(ngModel)]="fechaNacimiento"
+        [max]="hoy"
+        required
+      />
+
+      <label for="grado">Grado</label>
+      <select id="grado" name="grado" [(ngModel)]="grado" required>
+        <option value="" disabled>Elige una opción</option>
+        @for (opcion of grados; track opcion.valor) {
+          <option [value]="opcion.valor">{{ opcion.texto }}</option>
+        }
+      </select>
+
+      <label for="colegio">Colegio (opcional)</label>
+      <input id="colegio" type="text" name="colegio" [(ngModel)]="colegio" />
+
+      <div class="autorizacion">
+        <p>
+          <strong>Autorización de tratamiento de datos personales del niño o niña.</strong>
+          Como representante legal, autorizo a ¡¡Seguimos Aprehendiendo!! a guardar y usar los datos
+          de mi hijo o hija (documento, nombres, apellidos, fecha de nacimiento, grado y colegio)
+          solo para su acompañamiento en lectura y escritura: asignarle un docente y un terapeuta,
+          mostrarle sus juegos y registrar su progreso. Su documento, nombres, apellidos y fecha de
+          nacimiento se guardan encriptados. Sé que puedo conocer, actualizar y corregir sus datos,
+          pedir que se borren o retirar esta autorización cuando quiera, como lo establece la Ley
+          <span class="numero">1581</span> de <span class="numero">2012</span>.
+        </p>
+        <label class="casilla">
+          <input type="checkbox" name="aceptaAutorizacion" [(ngModel)]="aceptaAutorizacion" />
+          Acepto la autorización de tratamiento de datos personales del niño o niña.
+        </label>
+      </div>
+
+      @if (error()) {
+        <p role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Registrando...' : 'Registrar al niño' }}
+      </button>
+    </form>
+  }
+}
