@@ -18,12 +18,15 @@
         <a class="boton boton-jugar" [routerLink]="['/ninos', nino.id, 'semanas']">Jugar</a>
       </article>
     } @empty {
-      <p>Todavía no tienes niños registrados.</p>
+      <p>Todavía no tienes niños registrados. Un adulto puede registrarlos abajo, en "Para adultos".</p>
     }
   </section>
 }
 
 <nav class="adultos" aria-label="Opciones para adultos">
   <p class="adultos-titulo">Para adultos</p>
-  <a class="boton" routerLink="/mis-datos">Mis datos</a>
+  <div class="adultos-enlaces">
+    <a class="boton" routerLink="/mis-datos">Mis datos</a>
+    <a class="boton" routerLink="/registrar-nino">Registrar un niño</a>
+  </div>
 </nav>

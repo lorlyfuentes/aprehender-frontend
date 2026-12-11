@@ -22,3 +22,9 @@
 .adultos .boton {
   margin: 0;
 }
+
+.adultos-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
