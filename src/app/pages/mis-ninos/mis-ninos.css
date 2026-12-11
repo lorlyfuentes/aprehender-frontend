@@ -28,3 +28,14 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+
+@media (max-width: 560px) {
+  .adultos-enlaces {
+    display: grid;
+    width: fit-content;
+  }
+
+  .adultos-enlaces .boton {
+    text-align: center;
+  }
+}

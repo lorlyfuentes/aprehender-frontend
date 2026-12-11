@@ -137,4 +137,14 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .acciones {
+    display: grid;
+    width: fit-content;
+  }
+
+  .acciones .boton,
+  .acciones button {
+    text-align: center;
+  }
 }
