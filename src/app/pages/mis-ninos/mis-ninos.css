@@ -2,3 +2,23 @@
   margin: 4px 0 0;
   background: var(--sol);
 }
+
+.adultos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 3px dashed var(--tinta);
+}
+
+.adultos-titulo {
+  width: 100%;
+  margin: 0;
+  font-weight: 700;
+}
+
+.adultos .boton {
+  margin: 0;
+}
