@@ -12,7 +12,10 @@
 } @else {
   <div class="mascota">
     <app-nicoo class="nicoo" />
-    <p class="bocadillo">Nivel {{ nivel() }}. ¡Estás en la semana {{ semanaActual() }}! Elige un juego.</p>
+    <p class="bocadillo">
+      Nivel {{ nivel() }}. ¡Estás en la semana <span class="numero">{{ semanaActual() }}</span>!
+      Elige un juego.
+    </p>
   </div>
 
   <section>

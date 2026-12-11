@@ -347,9 +347,12 @@ form + p {
   stroke-linejoin: round;
 }
 
-/* Fechas con ceros sin raya */
+/* Fechas y números con ceros sin raya */
 
-.fecha {
+.fecha,
+.numero,
+.progreso,
+.contador {
   font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.02em;
