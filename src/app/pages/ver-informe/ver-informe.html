@@ -1,0 +1,72 @@
+<a class="boton no-imprimir" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Atrás</a>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (informe(); as datos) {
+  <article class="documento">
+    <div class="encabezado-documento">
+      <h1>{{ nombreTipoInforme[datos.tipo] ?? datos.tipo }}</h1>
+      <button type="button" class="no-imprimir" (click)="descargarPdf()">Descargar PDF</button>
+    </div>
+
+    <dl class="datos">
+      @if (nino(); as n) {
+        <dt>Niño o niña</dt>
+        <dd>{{ n.nombres }} {{ n.apellidos }} · {{ nombreGrado[n.grado] ?? n.grado }}</dd>
+      }
+
+      <dt>Periodo</dt>
+      <dd>
+        Del <span class="fecha">{{ datos.periodoInicio | date: 'dd/MM/yyyy' : 'UTC' }}</span>
+        al <span class="fecha">{{ datos.periodoFin | date: 'dd/MM/yyyy' : 'UTC' }}</span>
+      </dd>
+
+      @if (datos.elaboradoPor) {
+        <dt>Elaborado por</dt>
+        <dd>{{ datos.elaboradoPor.nombre }}</dd>
+      }
+    </dl>
+
+    <h2>Avance de los objetivos</h2>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">Objetivo</th>
+          <th scope="col">Avance</th>
+          <th scope="col">Comentario</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (objetivo of datos.avanceObjetivos; track $index) {
+          <tr>
+            <td>{{ objetivo.descripcion }}</td>
+            <td>
+              <span [class]="'avance avance-' + objetivo.avance">
+                {{ textoAvance(objetivo.avance) }}
+              </span>
+            </td>
+            <td>{{ objetivo.comentario || 'Sin comentario' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h2>Qué mejoró</h2>
+    <p>{{ datos.queMejoro }}</p>
+
+    <h2>Qué falta</h2>
+    <p>{{ datos.queFalta }}</p>
+
+    @if (datos.ajustes) {
+      <h2>Ajustes al plan</h2>
+      <p>{{ datos.ajustes }}</p>
+    }
+
+    @if (datos.tipo === 'final' && datos.recomendacionSiguienteNivel) {
+      <h2>Recomendación para el siguiente nivel</h2>
+      <p class="recomendacion">{{ datos.recomendacionSiguienteNivel }}</p>
+    }
+  </article>
+}
