@@ -1,4 +1,4 @@
-<a class="boton" [routerLink]="['/ninos', ninoId, 'semanas']"><span aria-hidden="true">←</span> Atrás</a>
+<a class="volver" [routerLink]="['/ninos', ninoId, 'semanas']"><span aria-hidden="true">←</span> Volver a las semanas</a>
 
 @if (error()) {
   <div class="mascota">
@@ -23,7 +23,7 @@
         <p class="aviso" aria-live="polite">{{ avisoGuardado() }}</p>
       }
 
-      <a class="boton volver" [routerLink]="['/ninos', ninoId, 'semanas']">Volver a mis semanas</a>
+      <a class="boton boton-final" [routerLink]="['/ninos', ninoId, 'semanas']">Volver a mis semanas</a>
     } @else {
       <p class="consigna">{{ datos.consigna }}</p>
 

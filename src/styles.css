@@ -414,3 +414,23 @@ button,
     box-shadow: none;
   }
 }
+
+/* Enlace para volver a la pantalla anterior */
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 4px 0;
+  color: var(--uva);
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.volver:hover {
+  color: var(--tinta);
+}
