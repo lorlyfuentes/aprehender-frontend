@@ -1,0 +1,147 @@
+<a class="boton" routerLink="/ninos-asignados"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Ficha de {{ nino()?.nombres ?? 'el niño' }}</h1>
+@if (nino(); as datos) {
+  <p class="subtitulo">{{ datos.nombres }} {{ datos.apellidos }} · {{ nombreGrado[datos.grado] ?? datos.grado }}</p>
+}
+
+@if (mensaje()) {
+  <p class="aviso-exito" aria-live="polite">{{ mensaje() }}</p>
+}
+
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <section class="bloque" aria-labelledby="titulo-plan">
+    <h2 id="titulo-plan">Plan de mejoramiento</h2>
+
+    @if (plan(); as p) {
+      <div class="caja">
+        <p class="etiqueta">{{ p.nivel }}</p>
+
+        <dl class="datos">
+          <dt>Inicio</dt>
+          <dd><span class="fecha">{{ p.fechaInicio | date: 'dd/MM/yyyy' : 'UTC' }}</span></dd>
+
+          <dt>Revisión</dt>
+          <dd><span class="fecha">{{ p.fechaRevision | date: 'dd/MM/yyyy' : 'UTC' }}</span></dd>
+
+          <dt>Duración</dt>
+          <dd><span class="numero">{{ p.semanas }}</span> semanas</dd>
+
+          <dt>Cada semana</dt>
+          <dd>
+            <span class="numero">{{ p.sesionesGuiadas }}</span> sesión guiada y
+            <span class="numero">{{ p.sesionesAutonomas }}</span> sesiones en casa
+          </dd>
+        </dl>
+
+        <h3>Objetivos</h3>
+        <ul class="lista">
+          @for (objetivo of p.objetivos; track $index) {
+            <li>
+              <strong>{{ nombreHabilidad[objetivo.habilidad] ?? objetivo.habilidad }}:</strong>
+              {{ objetivo.descripcion }}
+            </li>
+          }
+        </ul>
+
+        <h3>Ejercicios</h3>
+        <ul class="lista">
+          @for (ejercicio of p.ejercicios; track ejercicio._id) {
+            <li>{{ ejercicio.titulo }}</li>
+          } @empty {
+            <li>Sin ejercicios elegidos.</li>
+          }
+        </ul>
+
+        @if (p.observaciones) {
+          <h3>Observaciones</h3>
+          <p>{{ p.observaciones }}</p>
+        }
+
+        @if (confirmandoFinalizar()) {
+          <div class="confirmar" role="group" aria-label="Confirmar finalizar plan">
+            <p>¿Seguro que quieres finalizar este plan? Después no se puede editar.</p>
+            <div class="acciones">
+              <button type="button" (click)="finalizarPlan()">Sí, finalizar</button>
+              <button type="button" class="secundario" (click)="cancelarFinalizar()">Cancelar</button>
+            </div>
+          </div>
+        } @else {
+          <div class="acciones">
+            <a class="boton" [routerLink]="['/ninos', ninoId, 'plan', 'editar']">Editar plan</a>
+            <button type="button" class="secundario" (click)="pedirConfirmacion()">Finalizar plan</button>
+          </div>
+        }
+      </div>
+    } @else if (sinPlan()) {
+      <div class="caja">
+        <p>Este niño todavía no tiene un plan activo.</p>
+        <a class="boton boton-principal" [routerLink]="['/ninos', ninoId, 'plan', 'nuevo']">Crear plan</a>
+      </div>
+    }
+  </section>
+
+  @if (plan()) {
+    <section class="bloque" aria-labelledby="titulo-sesiones">
+      <div class="encabezado">
+        <h2 id="titulo-sesiones">Sesiones</h2>
+        <a class="boton" [routerLink]="['/ninos', ninoId, 'sesiones', 'nueva']">Registrar sesión</a>
+      </div>
+
+      @for (sesion of sesiones(); track sesion.id) {
+        <article class="caja sesion">
+          <p class="etiqueta">{{ nombreTipoSesion[sesion.tipo] ?? sesion.tipo }}</p>
+          <h3><span class="fecha">{{ sesion.fecha | date: 'dd/MM/yyyy' : 'UTC' }}</span></h3>
+          @if (sesion.dirigidaPor) {
+            <p class="quien">Dirigida por {{ sesion.dirigidaPor.nombre }}</p>
+          }
+          <p><strong>Resultados:</strong> {{ sesion.resultados }}</p>
+          @if (sesion.observaciones) {
+            <p><strong>Observaciones:</strong> {{ sesion.observaciones }}</p>
+          }
+          @if (sesion.tareasCasa.length > 0) {
+            <p><strong>Tareas para casa:</strong></p>
+            <ul class="lista">
+              @for (tarea of sesion.tareasCasa; track $index) {
+                <li>{{ tarea }}</li>
+              }
+            </ul>
+          }
+        </article>
+      } @empty {
+        <p>Todavía no hay sesiones registradas.</p>
+      }
+    </section>
+  }
+
+  <section class="bloque" aria-labelledby="titulo-progreso">
+    <div class="encabezado">
+      <h2 id="titulo-progreso">Progreso por tipo de error</h2>
+      @if (plan()) {
+        <a class="boton" [routerLink]="['/ninos', ninoId, 'progreso', 'nuevo']">Registrar progreso</a>
+      }
+    </div>
+
+    @for (fila of resumen(); track fila.tipoError) {
+      <div class="caja progreso-fila">
+        <h3>{{ textoError(fila.tipoError) }}</h3>
+        <div class="barra" aria-hidden="true">
+          <div class="barra-relleno" [style.width.%]="fila.porcentajeError"></div>
+        </div>
+        <p>
+          <span class="numero">{{ fila.errores }}</span> errores en
+          <span class="numero">{{ fila.intentos }}</span> intentos
+          (<span class="numero">{{ fila.porcentajeError }}</span> %)
+        </p>
+      </div>
+    } @empty {
+      <p>Todavía no hay progreso registrado.</p>
+    }
+  </section>
+}

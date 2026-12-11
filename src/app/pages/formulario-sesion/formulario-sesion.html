@@ -1,0 +1,85 @@
+<a class="boton" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>Registrar sesión</h1>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <form (ngSubmit)="guardar()">
+    <label for="fecha">Fecha de la sesión</label>
+    <input id="fecha" type="date" name="fecha" class="fecha" [(ngModel)]="fecha" [max]="hoy" required />
+
+    <label for="tipo">Tipo de sesión</label>
+    <select id="tipo" name="tipo" [(ngModel)]="tipo" required>
+      <option value="" disabled>Elige una opción</option>
+      @for (opcion of tipos; track opcion.valor) {
+        <option [value]="opcion.valor">{{ opcion.texto }}</option>
+      }
+    </select>
+
+    <fieldset class="grupo">
+      <legend>Ejercicios trabajados (opcional)</legend>
+
+      @for (ejercicio of ejerciciosDelPlan(); track ejercicio._id) {
+        <label class="casilla">
+          <input
+            type="checkbox"
+            [checked]="estaElegido(ejercicio._id)"
+            (change)="alternarEjercicio(ejercicio._id)"
+          />
+          <span>{{ ejercicio.titulo }}</span>
+        </label>
+      } @empty {
+        <p>El plan no tiene ejercicios elegidos.</p>
+      }
+    </fieldset>
+
+    <label for="resultados">Resultados</label>
+    <textarea
+      id="resultados"
+      name="resultados"
+      class="caja-texto"
+      rows="3"
+      [(ngModel)]="resultados"
+      required
+      aria-describedby="ayuda-resultados"
+    ></textarea>
+    <p class="ayuda" id="ayuda-resultados">Por ejemplo: 4 de 5 aciertos en la letra b.</p>
+
+    <label for="observaciones">Observaciones (opcional)</label>
+    <textarea
+      id="observaciones"
+      name="observaciones"
+      class="caja-texto"
+      rows="3"
+      [(ngModel)]="observaciones"
+      aria-describedby="ayuda-observaciones"
+    ></textarea>
+    <p class="ayuda" id="ayuda-observaciones">
+      Escribe lo que observas en las actividades. No escribas diagnósticos.
+    </p>
+
+    <fieldset class="grupo">
+      <legend>Tareas para casa (opcional)</legend>
+      <p class="ayuda">Máximo <span class="numero">3</span> tareas por semana, contando todas las sesiones.</p>
+
+      @for (tarea of tareas; track $index) {
+        <label [attr.for]="'tarea-' + $index">Tarea <span class="numero">{{ $index + 1 }}</span></label>
+        <input
+          [id]="'tarea-' + $index"
+          type="text"
+          [name]="'tarea-' + $index"
+          [(ngModel)]="tareas[$index]"
+        />
+      }
+    </fieldset>
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Guardando...' : 'Registrar sesión' }}
+    </button>
+  </form>
+}

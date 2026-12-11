@@ -1,0 +1,119 @@
+<a class="boton" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Atrás</a>
+
+<h1>{{ editando ? 'Editar plan' : 'Nuevo plan' }}</h1>
+
+@if (cargandoPlan()) {
+  <p>Cargando...</p>
+} @else {
+  <form (ngSubmit)="guardar()">
+    <label for="nivel">Nivel</label>
+    <select id="nivel" name="nivel" [(ngModel)]="nivel">
+      <option value="Exploradores">Exploradores</option>
+      <option value="Aventureros">Aventureros</option>
+      <option value="Expertos">Expertos</option>
+    </select>
+    <p class="ayuda">El niño verá los juegos de este nivel.</p>
+
+    <fieldset class="grupo">
+      <legend>Objetivos</legend>
+
+      @for (objetivo of objetivos; track $index) {
+        <div class="objetivo">
+          <label [attr.for]="'habilidad-' + $index">Habilidad</label>
+          <select
+            [id]="'habilidad-' + $index"
+            [name]="'habilidad-' + $index"
+            [(ngModel)]="objetivo.habilidad"
+            required
+          >
+            <option value="" disabled>Elige una opción</option>
+            @for (opcion of habilidades; track opcion.valor) {
+              <option [value]="opcion.valor">{{ opcion.texto }}</option>
+            }
+          </select>
+
+          <label [attr.for]="'descripcion-' + $index">Descripción</label>
+          <input
+            [id]="'descripcion-' + $index"
+            type="text"
+            [name]="'descripcion-' + $index"
+            [(ngModel)]="objetivo.descripcion"
+            required
+          />
+
+          @if (objetivos.length > 1) {
+            <button type="button" class="secundario" (click)="quitarObjetivo($index)">
+              Quitar objetivo
+            </button>
+          }
+        </div>
+      }
+
+      <button type="button" class="secundario" (click)="agregarObjetivo()">+ Agregar objetivo</button>
+    </fieldset>
+
+    <fieldset class="grupo">
+      <legend>Ejercicios (opcional)</legend>
+
+      @for (ejercicio of ejercicios(); track ejercicio._id) {
+        <label class="casilla">
+          <input
+            type="checkbox"
+            [checked]="estaElegido(ejercicio._id)"
+            (change)="alternarEjercicio(ejercicio._id)"
+          />
+          <span>{{ ejercicio.titulo }} <span class="nivel-ejercicio">· {{ ejercicio.nivel }}</span></span>
+        </label>
+      } @empty {
+        <p>Todavía no hay ejercicios creados.</p>
+      }
+    </fieldset>
+
+    <label for="fechaInicio">Fecha de inicio</label>
+    @if (editando) {
+      <input id="fechaInicio" type="date" class="fecha" [value]="fechaInicio" disabled />
+      <p class="ayuda">La fecha de inicio no se puede cambiar.</p>
+    } @else {
+      <input
+        id="fechaInicio"
+        type="date"
+        name="fechaInicio"
+        class="fecha"
+        [(ngModel)]="fechaInicio"
+        required
+      />
+    }
+
+    <label for="fechaRevision">Fecha de revisión</label>
+    <input
+      id="fechaRevision"
+      type="date"
+      name="fechaRevision"
+      class="fecha"
+      [(ngModel)]="fechaRevision"
+      [min]="fechaInicio"
+      required
+    />
+
+    <label for="observaciones">Observaciones (opcional)</label>
+    <textarea
+      id="observaciones"
+      name="observaciones"
+      class="caja-texto"
+      rows="3"
+      [(ngModel)]="observaciones"
+      aria-describedby="ayuda-observaciones"
+    ></textarea>
+    <p class="ayuda" id="ayuda-observaciones">
+      Escribe lo que observas en las actividades. No escribas diagnósticos.
+    </p>
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Guardando...' : editando ? 'Guardar cambios' : 'Crear plan' }}
+    </button>
+  </form>
+}

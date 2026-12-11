@@ -18,6 +18,7 @@
         @if (nino.colegio) {
           <p>Colegio: {{ nino.colegio }}</p>
         }
+        <a class="boton boton-ficha" [routerLink]="['/ninos', nino.id, 'ficha']">Ver ficha</a>
       </article>
     } @empty {
       <p>Todavía no tienes niños asignados. El administrador te los asignará.</p>
