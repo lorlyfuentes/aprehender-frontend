@@ -532,3 +532,9 @@ textarea:focus-visible {
   margin: 0;
   line-height: 1.6;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .boton:active {
+    transform: none;
+  }
+}

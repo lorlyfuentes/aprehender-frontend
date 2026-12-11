@@ -9,6 +9,13 @@
     <app-nicoo class="nicoo" />
     <p class="bocadillo" aria-live="polite">{{ error() }}</p>
   </div>
+} @else if (semanas().length === 0) {
+  <div class="mascota">
+    <app-nicoo class="nicoo" />
+    <p class="bocadillo" aria-live="polite">
+      Los juegos del nivel {{ nivel() }} llegan pronto. Pídele a un adulto que te ayude.
+    </p>
+  </div>
 } @else {
   <div class="mascota">
     <app-nicoo class="nicoo" />
