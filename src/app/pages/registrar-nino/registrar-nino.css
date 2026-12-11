@@ -1,0 +1,54 @@
+.explicacion {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.aviso-exito {
+  padding: 12px 16px;
+  background: var(--menta);
+  border: 3px solid var(--tinta);
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.ayuda {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.casilla input[type='checkbox'] {
+  flex-shrink: 0;
+  margin: 2px 0 0;
+}
+
+.autorizacion {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--crema);
+  border: 3px dashed var(--tinta);
+  border-radius: 16px;
+}
+
+.autorizacion p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.acciones .boton {
+  margin: 0;
+}

@@ -28,6 +28,17 @@ export interface NinoAsignado {
   colegio?: string;
 }
 
+export interface NuevoNino {
+  tipoDocumento: string;
+  numeroDocumento: string;
+  nombres: string;
+  apellidos: string;
+  fechaNacimiento: string;
+  grado: string;
+  colegio?: string;
+  aceptaAutorizacion: boolean;
+}
+
 @Service()
 export class NinosService {
   private http = inject(HttpClient);
@@ -50,5 +61,9 @@ export class NinosService {
       docenteId,
       terapeutaId,
     });
+  }
+
+  registrar(datos: NuevoNino) {
+    return this.http.post<{ id: string }>(this.url, datos);
   }
 }
