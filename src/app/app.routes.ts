@@ -11,6 +11,7 @@ import { AdminCuentas } from './pages/admin-cuentas/admin-cuentas';
 import { AdminAsignar } from './pages/admin-asignar/admin-asignar';
 import { AdminPagos } from './pages/admin-pagos/admin-pagos';
 import { NinosAsignados } from './pages/ninos-asignados/ninos-asignados';
+import { FichaNino } from './pages/ficha-nino/ficha-nino';
 import { MisDatos } from './pages/mis-datos/mis-datos';
 import { RegistrarNino } from './pages/registrar-nino/registrar-nino';
 import { PagarPlan } from './pages/pagar-plan/pagar-plan';
@@ -32,6 +33,7 @@ export const routes: Routes = [
       { path: 'pagar-plan', component: PagarPlan },
       { path: 'ninos/:ninoId/semanas', component: Semanas },
       { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego },
+      { path: 'ninos/:ninoId/ficha', component: FichaNino },
       { path: 'ninos-asignados', component: NinosAsignados },
       { path: 'admin/cuentas', component: AdminCuentas },
       { path: 'admin/asignar', component: AdminAsignar },

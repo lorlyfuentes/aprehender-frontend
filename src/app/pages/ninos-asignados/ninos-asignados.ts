@@ -1,9 +1,10 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { NinoAsignado, NinosService } from '../../services/ninos';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   selector: 'app-ninos-asignados',
   styleUrl: './ninos-asignados.css',
   templateUrl: './ninos-asignados.html',
