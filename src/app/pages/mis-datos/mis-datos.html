@@ -49,7 +49,14 @@
     </select>
 
     <label for="numeroDocumento">Número de documento</label>
-    <input id="numeroDocumento" type="text" name="numeroDocumento" [(ngModel)]="numeroDocumento" required />
+    <input
+      id="numeroDocumento"
+      type="text"
+      name="numeroDocumento"
+      class="numero"
+      [(ngModel)]="numeroDocumento"
+      required
+    />
 
     <label for="nombres">Nombres</label>
     <input id="nombres" type="text" name="nombres" [(ngModel)]="nombres" required />
@@ -70,6 +77,7 @@
       id="celular"
       type="tel"
       name="celular"
+      class="numero"
       [(ngModel)]="celular"
       required
       aria-describedby="ayuda-celular"
