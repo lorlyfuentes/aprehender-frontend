@@ -31,6 +31,8 @@ export class Login {
           this.router.navigate(['/mis-ninos']);
         } else if (rol === 'admin') {
           this.router.navigate(['/admin/cuentas']);
+        } else if (rol === 'docente' || rol === 'terapeuta') {
+          this.router.navigate(['/ninos-asignados']);
         } else {
           this.router.navigate(['/ejercicios']);
         }
