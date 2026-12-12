@@ -32,12 +32,20 @@ export class Auth {
   }
 
   obtenerRol() {
+    return this.leerDatosDelToken()?.rol ?? null;
+  }
+
+  obtenerId() {
+    return this.leerDatosDelToken()?.id ?? null;
+  }
+
+  private leerDatosDelToken() {
     const token = this.obtenerToken();
     if (!token) {
       return null;
     }
     const datos = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(atob(datos)).rol;
+    return JSON.parse(atob(datos));
   }
 
   cerrarSesion() {

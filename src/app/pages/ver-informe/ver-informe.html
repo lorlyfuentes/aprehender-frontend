@@ -1,4 +1,8 @@
-<a class="volver no-imprimir" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Volver a la ficha</a>
+@if (esFamilia) {
+  <a class="volver no-imprimir" routerLink="/mis-informes"><span aria-hidden="true">←</span> Volver a Informes</a>
+} @else {
+  <a class="volver no-imprimir" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Volver a la ficha</a>
+}
 
 @if (cargando()) {
   <p>Cargando...</p>
@@ -67,6 +71,52 @@
     @if (datos.tipo === 'final' && datos.recomendacionSiguienteNivel) {
       <h2>Recomendación para el siguiente nivel</h2>
       <p class="recomendacion">{{ datos.recomendacionSiguienteNivel }}</p>
+    }
+
+    <h2>Firmas</h2>
+    @for (firma of firmas(); track firma.usuario) {
+      <p class="firma">
+        {{ firma.rol === 'familia' ? 'Revisado y firmado por' : 'Firmado electrónicamente por' }}
+        <strong>{{ firma.nombre }}</strong> ({{ nombreRol[firma.rol] ?? firma.rol }}) el
+        <span class="fecha">{{ firma.fecha | date: 'dd/MM/yyyy' }}</span> a las
+        <span class="fecha">{{ firma.fecha | date: 'HH:mm' }}</span>.
+      </p>
+    } @empty {
+      <p class="firma">Este informe todavía no tiene firmas.</p>
+    }
+
+    @if (puedeFirmar()) {
+      <div class="firmar no-imprimir">
+        @if (confirmando()) {
+          <p class="firmar-texto">
+            @if (esFamilia) {
+              Al firmar confirmas que recibiste y revisaste este informe. Quedarán registrados tu
+              nombre, la fecha y la hora.
+            } @else {
+              Al firmar confirmas que elaboraste o revisaste este informe. Quedarán registrados tu
+              nombre, tu rol, la fecha y la hora. La firma no se puede quitar después.
+            }
+          </p>
+          <div class="firmar-acciones">
+            <button type="button" [disabled]="firmando()" (click)="firmar()">
+              {{ firmando() ? 'Firmando...' : 'Sí, firmar' }}
+            </button>
+            <button type="button" class="secundario" [disabled]="firmando()" (click)="confirmando.set(false)">
+              Cancelar
+            </button>
+          </div>
+        } @else {
+          <button type="button" (click)="confirmando.set(true)">
+            {{ esFamilia ? 'Firmar como familia' : 'Firmar informe' }}
+          </button>
+        }
+
+        @if (errorFirma()) {
+          <p role="alert">{{ errorFirma() }}</p>
+        }
+      </div>
+    } @else if (esFamilia && !firmaronLosProfesionales()) {
+      <p class="ayuda no-imprimir">Podrás firmar cuando el docente y el terapeuta firmen este informe.</p>
     }
   </article>
 }

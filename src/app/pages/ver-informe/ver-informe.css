@@ -105,6 +105,37 @@
   -webkit-print-color-adjust: exact;
 }
 
+.documento .firma {
+  margin: 0 0 8px;
+}
+
+.firmar {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--crema);
+  border: 3px dashed var(--tinta);
+  border-radius: 16px;
+}
+
+.documento .firmar-texto {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.firmar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.firmar [role='alert'] {
+  margin: 12px 0 0;
+}
+
+.documento .ayuda {
+  margin-top: 12px;
+}
+
 @media screen and (max-width: 560px) {
   .datos {
     grid-template-columns: 1fr;
