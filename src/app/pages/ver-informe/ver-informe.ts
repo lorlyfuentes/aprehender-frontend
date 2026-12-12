@@ -1,10 +1,19 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { NinoAsignado, NinosService } from '../../services/ninos';
+import { Observable } from 'rxjs';
+import { Auth } from '../../services/auth';
+import { NinosService } from '../../services/ninos';
 import { PlanesService } from '../../services/planes';
 import { AVANCES, Informe, InformesService } from '../../services/informes';
+
+interface DatosNino {
+  id: string;
+  nombres: string;
+  apellidos: string;
+  grado: string;
+}
 
 @Component({
   imports: [DatePipe, RouterLink],
@@ -14,17 +23,35 @@ import { AVANCES, Informe, InformesService } from '../../services/informes';
 })
 export class VerInforme implements OnInit {
   private ruta = inject(ActivatedRoute);
+  private auth = inject(Auth);
   private ninosService = inject(NinosService);
   private planesService = inject(PlanesService);
   private informesService = inject(InformesService);
 
   ninoId = this.ruta.snapshot.paramMap.get('ninoId') ?? '';
   informeId = this.ruta.snapshot.paramMap.get('informeId') ?? '';
+  esFamilia = this.auth.obtenerRol() === 'familia';
+  private miId = this.auth.obtenerId();
 
-  nino = signal<NinoAsignado | null>(null);
+  nino = signal<DatosNino | null>(null);
   informe = signal<Informe | null>(null);
   cargando = signal(true);
   error = signal('');
+
+  confirmando = signal(false);
+  firmando = signal(false);
+  errorFirma = signal('');
+
+  firmas = computed(() => this.informe()?.firmas ?? []);
+  yaFirme = computed(() => this.firmas().some((firma) => firma.usuario === this.miId));
+  firmaronLosProfesionales = computed(
+    () =>
+      this.firmas().some((firma) => firma.rol === 'docente') &&
+      this.firmas().some((firma) => firma.rol === 'terapeuta'),
+  );
+  puedeFirmar = computed(
+    () => !this.yaFirme() && (!this.esFamilia || this.firmaronLosProfesionales()),
+  );
 
   nombreGrado: Record<string, string> = {
     transicion: 'Transición',
@@ -40,8 +67,18 @@ export class VerInforme implements OnInit {
     final: 'Informe final',
   };
 
+  nombreRol: Record<string, string> = {
+    docente: 'Docente',
+    terapeuta: 'Terapeuta',
+    familia: 'Familia',
+  };
+
   ngOnInit() {
-    this.ninosService.listarAsignados().subscribe({
+    const listaDeNinos: Observable<{ ninos: DatosNino[] }> = this.esFamilia
+      ? this.ninosService.listarMisNinos()
+      : this.ninosService.listarAsignados();
+
+    listaDeNinos.subscribe({
       next: (respuesta) => {
         this.nino.set(respuesta.ninos.find((item) => item.id === this.ninoId) ?? null);
       },
@@ -72,6 +109,28 @@ export class VerInforme implements OnInit {
 
   descargarPdf() {
     window.print();
+  }
+
+  firmar() {
+    const actual = this.informe();
+    if (!actual) {
+      return;
+    }
+
+    this.firmando.set(true);
+    this.errorFirma.set('');
+
+    this.informesService.firmar(actual.id).subscribe({
+      next: (respuesta) => {
+        this.informe.set({ ...actual, firmas: respuesta.firmas });
+        this.confirmando.set(false);
+        this.firmando.set(false);
+      },
+      error: (respuesta: HttpErrorResponse) => {
+        this.errorFirma.set(respuesta.error?.mensaje ?? 'No se pudo firmar el informe.');
+        this.firmando.set(false);
+      },
+    });
   }
 
   private mostrarError(respuesta: HttpErrorResponse) {

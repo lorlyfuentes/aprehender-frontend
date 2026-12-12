@@ -8,6 +8,13 @@ export interface AvanceObjetivo {
   comentario?: string;
 }
 
+export interface Firma {
+  usuario: string;
+  nombre: string;
+  rol: string;
+  fecha: string;
+}
+
 export interface Informe {
   id: string;
   tipo: string;
@@ -19,6 +26,7 @@ export interface Informe {
   queFalta: string;
   ajustes: string;
   recomendacionSiguienteNivel?: string;
+  firmas: Firma[];
 }
 
 export interface NuevoInforme {
@@ -50,5 +58,9 @@ export class InformesService {
 
   crear(datos: NuevoInforme) {
     return this.http.post<{ mensaje: string; id: string }>(this.url, datos);
+  }
+
+  firmar(id: string) {
+    return this.http.post<{ mensaje: string; firmas: Firma[] }>(`${this.url}/${id}/firmar`, {});
   }
 }
