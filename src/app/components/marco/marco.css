@@ -38,3 +38,13 @@
   margin-top: 48px;
   text-align: center;
 }
+
+@media (max-width: 400px) {
+  .marco-nicoo {
+    width: 40px;
+  }
+
+  .marco-nombre {
+    font-size: 16px;
+  }
+}
