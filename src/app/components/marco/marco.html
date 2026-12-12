@@ -1,13 +1,15 @@
 <header class="marco-encabezado">
-  <app-nicoo class="marco-nicoo" />
-  <p class="marco-nombre">¡¡Seguimos Aprehendiendo!!</p>
-</header>
+  <div class="marco-marca">
+    <app-nicoo class="marco-nicoo" />
+    <p class="marco-nombre">¡¡Seguimos Aprehendiendo!!</p>
+  </div>
 
-@if (rol === 'admin') {
-  <app-menu-admin />
-} @else if (rol === 'docente' || rol === 'terapeuta') {
-  <app-menu-profesional />
-}
+  @if (rol === 'admin') {
+    <app-menu-admin />
+  } @else if (rol === 'docente' || rol === 'terapeuta') {
+    <app-menu-profesional />
+  }
+</header>
 
 <main>
   <router-outlet />

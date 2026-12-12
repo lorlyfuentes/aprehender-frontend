@@ -1,4 +1,4 @@
-<a class="boton no-imprimir" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Atrás</a>
+<a class="volver no-imprimir" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Volver a la ficha</a>
 
 @if (cargando()) {
   <p>Cargando...</p>
@@ -41,13 +41,13 @@
       <tbody>
         @for (objetivo of datos.avanceObjetivos; track $index) {
           <tr>
-            <td>{{ objetivo.descripcion }}</td>
-            <td>
+            <td data-etiqueta="Objetivo">{{ objetivo.descripcion }}</td>
+            <td data-etiqueta="Avance">
               <span [class]="'avance avance-' + objetivo.avance">
                 {{ textoAvance(objetivo.avance) }}
               </span>
             </td>
-            <td>{{ objetivo.comentario || 'Sin comentario' }}</td>
+            <td data-etiqueta="Comentario">{{ objetivo.comentario || 'Sin comentario' }}</td>
           </tr>
         }
       </tbody>

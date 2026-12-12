@@ -20,6 +20,7 @@ import { VerInforme } from './pages/ver-informe/ver-informe';
 import { MisDatos } from './pages/mis-datos/mis-datos';
 import { RegistrarNino } from './pages/registrar-nino/registrar-nino';
 import { PagarPlan } from './pages/pagar-plan/pagar-plan';
+import { NoEncontrada } from './pages/no-encontrada/no-encontrada';
 import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
 
@@ -55,4 +56,5 @@ export const routes: Routes = [
       { path: 'ejercicios/:id', component: DetalleEjercicio },
     ],
   },
+  { path: '**', component: NoEncontrada },
 ];

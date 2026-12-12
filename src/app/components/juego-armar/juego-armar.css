@@ -1,7 +1,7 @@
 .casillas {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: clamp(4px, 1.5vw, 8px);
   margin: 16px 0 24px;
 }
 
@@ -9,13 +9,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(40px, 11vw, 56px);
-  height: clamp(52px, 13vw, 68px);
+  flex: 0 1 56px;
+  min-width: 0;
+  height: 56px;
   background: var(--blanco);
   border: 3px solid var(--tinta);
   border-radius: 12px;
   font-family: 'Baloo 2', system-ui, sans-serif;
-  font-size: clamp(28px, 7vw, 38px);
+  font-size: clamp(24px, 7vw, 38px);
   font-weight: 800;
 }
 

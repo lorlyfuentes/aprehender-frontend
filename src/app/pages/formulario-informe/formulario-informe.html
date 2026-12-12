@@ -1,4 +1,4 @@
-<a class="boton" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Atrás</a>
+<a class="volver" [routerLink]="['/ninos', ninoId, 'ficha']"><span aria-hidden="true">←</span> Volver a la ficha</a>
 
 <h1>Crear informe</h1>
 
@@ -8,9 +8,10 @@
   <form (ngSubmit)="guardar()">
     <label for="tipo">Tipo de informe</label>
     <select id="tipo" name="tipo" [(ngModel)]="tipo">
-      <option value="seguimiento">Seguimiento (cada 4 semanas)</option>
-      <option value="final">Final (al terminar el trimestre)</option>
+      <option value="seguimiento">Seguimiento</option>
+      <option value="final">Final</option>
     </select>
+    <p class="ayuda">Seguimiento: cada 4 semanas. Final: al terminar el trimestre.</p>
 
     <div class="fechas">
       <div class="campo">

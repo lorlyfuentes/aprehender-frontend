@@ -123,6 +123,10 @@ section {
   margin-top: 20px;
 }
 
+section > p:only-child {
+  margin: 0;
+}
+
 article {
   padding: 18px;
   background: var(--blanco);
@@ -178,6 +182,10 @@ article h2 a:hover {
   align-items: flex-end;
   gap: 12px;
   margin-top: 24px;
+}
+
+h1 + .mascota {
+  margin-top: 0;
 }
 
 .nicoo {
@@ -379,5 +387,162 @@ button,
   app-menu-profesional,
   .marco-pie {
     display: none !important;
+  }
+}
+
+/* Menú de navegación dentro de la barra del marco */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.menu a {
+  padding: 6px 16px;
+  border-radius: 100px;
+  color: var(--tinta);
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: var(--crema);
+}
+
+.menu a.activo {
+  background: var(--uva);
+  color: var(--blanco);
+}
+
+@media print {
+  .marco-encabezado {
+    box-shadow: none;
+  }
+}
+
+/* Enlace para volver a la pantalla anterior */
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 4px 0;
+  color: var(--uva);
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.volver:hover {
+  color: var(--tinta);
+}
+
+/* Piezas compartidas de páginas y formularios */
+
+.explicacion {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.aviso-exito {
+  padding: 12px 16px;
+  background: var(--menta);
+  border: 3px solid var(--tinta);
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.ayuda {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.correo {
+  overflow-wrap: anywhere;
+}
+
+.secundario {
+  background: var(--blanco);
+}
+
+.caja-texto {
+  padding: 12px;
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--crema);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 18px;
+  resize: vertical;
+}
+
+textarea:focus-visible {
+  outline: 4px solid var(--uva);
+  outline-offset: 3px;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 12px 16px 16px;
+  background: var(--crema);
+  border: 3px dashed var(--tinta);
+  border-radius: 16px;
+}
+
+.grupo legend {
+  padding: 0 8px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.objetivo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--tinta);
+}
+
+.objetivo input,
+.objetivo select {
+  background: var(--blanco);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo input {
+  width: 100%;
+}
+
+.autorizacion {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--crema);
+  border: 3px dashed var(--tinta);
+  border-radius: 16px;
+}
+
+.autorizacion p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton:active {
+    transform: none;
   }
 }
