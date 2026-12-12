@@ -20,6 +20,7 @@ import { VerInforme } from './pages/ver-informe/ver-informe';
 import { MisDatos } from './pages/mis-datos/mis-datos';
 import { RegistrarNino } from './pages/registrar-nino/registrar-nino';
 import { PagarPlan } from './pages/pagar-plan/pagar-plan';
+import { MisInformes } from './pages/mis-informes/mis-informes';
 import { NoEncontrada } from './pages/no-encontrada/no-encontrada';
 import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
@@ -37,6 +38,7 @@ export const routes: Routes = [
       { path: 'mis-datos', component: MisDatos },
       { path: 'registrar-nino', component: RegistrarNino },
       { path: 'pagar-plan', component: PagarPlan },
+      { path: 'mis-informes', component: MisInformes },
       { path: 'ninos/:ninoId/semanas', component: Semanas },
       { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego },
       { path: 'ninos/:ninoId/ficha', component: FichaNino },

@@ -1,0 +1,50 @@
+<a class="volver" routerLink="/mis-ninos"><span aria-hidden="true">←</span> Volver a Mis niños</a>
+
+<h1>Informes</h1>
+<p class="explicacion">
+  Aquí ves los informes de cada niño. Cuando el docente y el terapeuta firmen un informe, podrás
+  revisarlo y firmarlo.
+</p>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else {
+  @for (grupo of grupos(); track grupo.nino.id) {
+    <div class="grupo-nino">
+      <h2>{{ grupo.nino.nombres }} {{ grupo.nino.apellidos }}</h2>
+
+      @switch (grupo.estado) {
+        @case ('cargando') {
+          <p>Cargando...</p>
+        }
+        @case ('sin-plan') {
+          <p>Todavía no tiene un plan de mejoramiento.</p>
+        }
+        @case ('falla') {
+          <p role="alert">No se pudieron cargar sus informes.</p>
+        }
+        @default {
+          <section>
+            @for (informe of grupo.informes; track informe.id) {
+              <article>
+                <p class="etiqueta">{{ nombreTipoInforme[informe.tipo] ?? informe.tipo }}</p>
+                <h3>
+                  Del <span class="fecha">{{ informe.periodoInicio | date: 'dd/MM/yyyy' : 'UTC' }}</span>
+                  al <span class="fecha">{{ informe.periodoFin | date: 'dd/MM/yyyy' : 'UTC' }}</span>
+                </h3>
+                <p class="estado">{{ estadoFirma(informe) }}</p>
+                <a class="boton" [routerLink]="['/ninos', grupo.nino.id, 'informes', informe.id]">Ver informe</a>
+              </article>
+            } @empty {
+              <p>Todavía no hay informes.</p>
+            }
+          </section>
+        }
+      }
+    </div>
+  } @empty {
+    <p>Todavía no tienes niños registrados.</p>
+  }
+}
