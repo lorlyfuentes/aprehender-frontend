@@ -17,6 +17,7 @@ export interface Firma {
 
 export interface Informe {
   id: string;
+  planId: string;
   tipo: string;
   periodoInicio: string;
   periodoFin: string;
@@ -51,6 +52,10 @@ export const AVANCES = [
 export class InformesService {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/informes`;
+
+  listarDelNino(ninoId: string) {
+    return this.http.get<{ informes: Informe[] }>(`${this.url}/nino/${ninoId}`);
+  }
 
   listarDelPlan(planId: string) {
     return this.http.get<{ informes: Informe[] }>(`${this.url}/plan/${planId}`);
