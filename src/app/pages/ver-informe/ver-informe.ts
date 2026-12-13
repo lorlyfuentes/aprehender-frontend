@@ -5,7 +5,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Auth } from '../../services/auth';
 import { NinosService } from '../../services/ninos';
-import { PlanesService } from '../../services/planes';
 import { AVANCES, Informe, InformesService } from '../../services/informes';
 
 interface DatosNino {
@@ -25,7 +24,6 @@ export class VerInforme implements OnInit {
   private ruta = inject(ActivatedRoute);
   private auth = inject(Auth);
   private ninosService = inject(NinosService);
-  private planesService = inject(PlanesService);
   private informesService = inject(InformesService);
 
   ninoId = this.ruta.snapshot.paramMap.get('ninoId') ?? '';
@@ -84,20 +82,15 @@ export class VerInforme implements OnInit {
       },
     });
 
-    this.planesService.obtenerDelNino(this.ninoId).subscribe({
-      next: (respuesta) => {
-        this.informesService.listarDelPlan(respuesta.plan.id).subscribe({
-          next: (lista) => {
-            const encontrado = lista.informes.find((item) => item.id === this.informeId);
-            if (encontrado) {
-              this.informe.set(encontrado);
-            } else {
-              this.error.set('No encontramos este informe.');
-            }
-            this.cargando.set(false);
-          },
-          error: (respuesta: HttpErrorResponse) => this.mostrarError(respuesta),
-        });
+    this.informesService.listarDelNino(this.ninoId).subscribe({
+      next: (lista) => {
+        const encontrado = lista.informes.find((item) => item.id === this.informeId);
+        if (encontrado) {
+          this.informe.set(encontrado);
+        } else {
+          this.error.set('No encontramos este informe.');
+        }
+        this.cargando.set(false);
       },
       error: (respuesta: HttpErrorResponse) => this.mostrarError(respuesta),
     });

@@ -3,10 +3,9 @@ import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { Nino, NinosService } from '../../services/ninos';
-import { PlanesService } from '../../services/planes';
 import { Informe, InformesService } from '../../services/informes';
 
-type EstadoGrupo = 'cargando' | 'listo' | 'sin-plan' | 'falla';
+type EstadoGrupo = 'cargando' | 'listo' | 'falla';
 
 interface GrupoInformes {
   nino: Nino;
@@ -22,7 +21,6 @@ interface GrupoInformes {
 })
 export class MisInformes implements OnInit {
   private ninosService = inject(NinosService);
-  private planesService = inject(PlanesService);
   private informesService = inject(InformesService);
 
   grupos = signal<GrupoInformes[]>([]);
@@ -70,16 +68,9 @@ export class MisInformes implements OnInit {
   }
 
   private cargarInformes(ninoId: string) {
-    this.planesService.obtenerDelNino(ninoId).subscribe({
-      next: (respuesta) => {
-        this.informesService.listarDelPlan(respuesta.plan.id).subscribe({
-          next: (lista) => this.actualizar(ninoId, { informes: lista.informes, estado: 'listo' }),
-          error: () => this.actualizar(ninoId, { estado: 'falla' }),
-        });
-      },
-      error: (respuesta: HttpErrorResponse) => {
-        this.actualizar(ninoId, { estado: respuesta.status === 404 ? 'sin-plan' : 'falla' });
-      },
+    this.informesService.listarDelNino(ninoId).subscribe({
+      next: (lista) => this.actualizar(ninoId, { informes: lista.informes, estado: 'listo' }),
+      error: () => this.actualizar(ninoId, { estado: 'falla' }),
     });
   }
 

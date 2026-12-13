@@ -64,6 +64,7 @@ export class FichaNino implements OnInit {
   ngOnInit() {
     this.cargarNino();
     this.cargarPlan();
+    this.cargarInformes();
     this.cargarProgreso();
   }
 
@@ -82,7 +83,6 @@ export class FichaNino implements OnInit {
         this.sinPlan.set(false);
         this.cargando.set(false);
         this.cargarSesiones(respuesta.plan.id);
-        this.cargarInformes(respuesta.plan.id);
       },
       error: (respuesta: HttpErrorResponse) => {
         if (respuesta.status === 404) {
@@ -101,8 +101,8 @@ export class FichaNino implements OnInit {
     });
   }
 
-  cargarInformes(planId: string) {
-    this.informesService.listarDelPlan(planId).subscribe({
+  cargarInformes() {
+    this.informesService.listarDelNino(this.ninoId).subscribe({
       next: (respuesta) => this.informes.set(respuesta.informes),
     });
   }
@@ -138,7 +138,6 @@ export class FichaNino implements OnInit {
       next: () => {
         this.plan.set(null);
         this.sesiones.set([]);
-        this.informes.set([]);
         this.sinPlan.set(true);
         this.confirmandoFinalizar.set(false);
         this.mensaje.set('El plan quedó finalizado. Ya puedes crear uno nuevo.');
