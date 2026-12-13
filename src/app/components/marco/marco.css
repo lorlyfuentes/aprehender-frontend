@@ -48,3 +48,9 @@
     font-size: 16px;
   }
 }
+
+@media print {
+  .marco-encabezado {
+    box-shadow: none;
+  }
+}
