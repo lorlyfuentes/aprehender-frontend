@@ -1,6 +1,10 @@
 <a class="volver" routerLink="/ejercicios"><span aria-hidden="true">←</span> Volver a Ejercicios</a>
 
-@if (ejercicio(); as detalle) {
+@if (cargando()) {
+  <p>Cargando ejercicio...</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (ejercicio(); as detalle) {
   <div class="caja">
     <p class="chip">Nivel: {{ detalle.nivel }}</p>
     <h1>{{ detalle.titulo }}</h1>
@@ -32,10 +36,13 @@
     @if (esDocente) {
       <div class="acciones">
         <a class="boton boton-uva" [routerLink]="['/ejercicios', detalle._id, 'editar']">Editar</a>
-        <button type="button" class="peligro" (click)="eliminar(detalle._id)">Eliminar</button>
+        <button type="button" class="peligro" [disabled]="eliminando()" (click)="eliminar(detalle._id)">
+          {{ eliminando() ? 'Eliminando...' : 'Eliminar' }}
+        </button>
       </div>
+      @if (errorEliminar()) {
+        <p role="alert">{{ errorEliminar() }}</p>
+      }
     }
   </div>
-} @else {
-  <p>Cargando ejercicio...</p>
 }
