@@ -1,6 +1,6 @@
 <a class="volver" routerLink="/ninos-asignados"><span aria-hidden="true">←</span> Volver a Mis niños asignados</a>
 
-<h1>Ficha de {{ nino()?.nombres ?? 'el niño' }}</h1>
+<h1>Ficha {{ nino() ? 'de ' + nino()?.nombres : 'del niño' }}</h1>
 @if (nino(); as datos) {
   <p class="subtitulo">{{ datos.nombres }} {{ datos.apellidos }} · {{ nombreGrado[datos.grado] ?? datos.grado }}</p>
 }
@@ -35,8 +35,10 @@
 
           <dt>Cada semana</dt>
           <dd>
-            <span class="numero">{{ p.sesionesGuiadas }}</span> sesión guiada y
-            <span class="numero">{{ p.sesionesAutonomas }}</span> sesiones en casa
+            <span class="numero">{{ p.sesionesGuiadas }}</span>
+            {{ p.sesionesGuiadas === 1 ? 'sesión guiada' : 'sesiones guiadas' }} y
+            <span class="numero">{{ p.sesionesAutonomas }}</span>
+            {{ p.sesionesAutonomas === 1 ? 'sesión en casa' : 'sesiones en casa' }}
           </dd>
         </dl>
 

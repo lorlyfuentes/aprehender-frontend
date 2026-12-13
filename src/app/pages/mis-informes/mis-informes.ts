@@ -60,6 +60,12 @@ export class MisInformes implements OnInit {
     if (firmoDocente && firmoTerapeuta) {
       return 'Listo para tu firma';
     }
+    if (firmoDocente) {
+      return 'Falta la firma del terapeuta';
+    }
+    if (firmoTerapeuta) {
+      return 'Falta la firma del docente';
+    }
     return 'Esperando la firma del docente y el terapeuta';
   }
 

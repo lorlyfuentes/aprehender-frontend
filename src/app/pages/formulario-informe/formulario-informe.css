@@ -19,7 +19,7 @@
   font-weight: 700;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   .fechas {
     grid-template-columns: 1fr;
   }
