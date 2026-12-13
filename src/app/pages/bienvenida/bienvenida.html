@@ -1,0 +1,174 @@
+<header class="barra">
+  <a class="marca" href="#inicio" (click)="irA($event, 'inicio')">
+    <app-nicoo class="marca-nicoo" aria-hidden="true" />
+    <span>¡¡Seguimos Aprehendiendo!!</span>
+  </a>
+  <nav class="secciones" aria-label="Secciones de la página">
+    <a href="#para-quien" (click)="irA($event, 'para-quien')">Para quién es</a>
+    <a href="#niveles" (click)="irA($event, 'niveles')">Niveles</a>
+    <a href="#empezar" (click)="irA($event, 'empezar')">Cómo empezar</a>
+  </nav>
+  <a class="boton barra-boton" routerLink="/login">Iniciar sesión</a>
+</header>
+
+<main>
+  <section class="inicio" id="inicio" aria-labelledby="titulo-inicio">
+    <div class="inicio-texto">
+      <h1 id="titulo-inicio">Leer y escribir mejor, jugando un poco cada día</h1>
+      <p class="inicio-frase">
+        Juegos cortos, guiados por Nicoo, para niños de Transición a quinto con dislexia o
+        disgrafia. La familia acompaña en casa y el docente y el terapeuta siguen su avance
+        semana a semana.
+      </p>
+      <div class="acciones">
+        <a class="boton boton-sol" routerLink="/registro">Crear cuenta</a>
+        <a class="boton" routerLink="/login">Iniciar sesión</a>
+      </div>
+      <p class="publico">Para familias, docentes y terapeutas.</p>
+    </div>
+
+    <div class="escena" aria-hidden="true">
+      <p class="globo">¡Hola! Te ayudo a no confundir letras.</p>
+      <span class="ficha ficha-b">b</span>
+      <span class="ficha ficha-d">d</span>
+      <span class="ficha ficha-p">p</span>
+      <span class="ficha ficha-q">q</span>
+      <app-nicoo class="escena-nicoo" />
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="titulo-por-que">
+    <h2 id="titulo-por-que">Por qué existe</h2>
+    <p class="intro">
+      Muchos niños confunden la b con la d, se saltan sílabas o se cansan al escribir. Necesitan
+      practicar seguido, con calma y a su ritmo.
+    </p>
+    <div class="dos-columnas">
+      <div class="tarjeta tarjeta-coral">
+        <h3>Lo que pasa hoy</h3>
+        <p>
+          El material de clase casi nunca se adapta a su ritmo. El niño se frustra, se queda atrás
+          y la familia no sabe cómo ayudar en casa.
+        </p>
+      </div>
+      <div class="tarjeta">
+        <h3>Lo que hace la app</h3>
+        <p>
+          Convierte la práctica en juegos de pocos minutos. Nicoo explica cada ronda, celebra los
+          aciertos y anima a intentar otra vez.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="para-quien" aria-labelledby="titulo-para-quien">
+    <h2 id="titulo-para-quien">Para quién es</h2>
+    <p class="intro">Cada persona entra con su propia cuenta y ve solo lo que necesita.</p>
+    <div class="tres-columnas">
+      <div class="tarjeta">
+        <p class="etiqueta etiqueta-menta">Familias</p>
+        <h3>Acompañan en casa</h3>
+        <ul>
+          <li>Registran a su hijo.</li>
+          <li>El niño juega por semanas.</li>
+          <li>Leen y firman los informes.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <p class="etiqueta etiqueta-sol">Docentes y terapeutas</p>
+        <h3>Guían el proceso</h3>
+        <ul>
+          <li>Arman el plan de mejoramiento.</li>
+          <li>Registran sesiones y progreso.</li>
+          <li>Hacen y firman informes en PDF.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <p class="etiqueta etiqueta-lila">Coordinación</p>
+        <h3>Organiza el servicio</h3>
+        <ul>
+          <li>Activa las cuentas de los profesionales.</li>
+          <li>Asigna a cada niño su docente y su terapeuta.</li>
+          <li>Revisa los pagos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque niveles" id="niveles" aria-labelledby="titulo-niveles">
+    <h2 id="titulo-niveles">Tres niveles para avanzar</h2>
+    <p class="intro">El docente elige el nivel de cada niño. Cada nivel se trabaja durante doce semanas.</p>
+    <div class="tres-columnas">
+      <div class="tarjeta nivel nivel-exploradores">
+        <h3>Exploradores</h3>
+        <p class="enfoque">Los sonidos de las letras</p>
+        <p>Diferenciar b y d, p, g y q, m y n, y reconocer la sílaba con la que empieza cada palabra.</p>
+      </div>
+      <div class="tarjeta nivel nivel-aventureros">
+        <h3>Aventureros</h3>
+        <p class="enfoque">Ejercicios de clase</p>
+        <p>Completar la letra que falta, ordenar sílabas y reconocer la palabra bien escrita.</p>
+      </div>
+      <div class="tarjeta nivel">
+        <h3>Expertos</h3>
+        <p class="enfoque">Escribir y leer oraciones</p>
+        <p>Ordenar oraciones, usar mayúscula y punto, y separar bien las palabras.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="empezar" aria-labelledby="titulo-empezar">
+    <h2 id="titulo-empezar">Cómo empezar</h2>
+    <p class="intro">En tres pasos el niño queda listo para jugar.</p>
+    <ol class="pasos">
+      <li>
+        <h3>Crea la cuenta</h3>
+        <p>La familia se registra y llena sus datos como acudiente.</p>
+      </li>
+      <li>
+        <h3>Registra al niño</h3>
+        <p>Agrega a tu hijo y activa el plan. La coordinación le asigna un docente y un terapeuta.</p>
+      </li>
+      <li>
+        <h3>A jugar cada semana</h3>
+        <p>El docente arma el plan y cada semana se abren juegos nuevos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="bloque confianza" aria-labelledby="titulo-confianza">
+    <h2 id="titulo-confianza">Lo que debes saber</h2>
+    <p class="intro">Cuidamos la información de cada niño y explicamos con claridad qué hace la app.</p>
+    <ul class="lista-confianza">
+      <li><strong>Sin diagnósticos</strong>La app no guarda diagnósticos médicos ni psicológicos.</li>
+      <li><strong>Datos protegidos</strong>Los nombres y documentos se guardan cifrados.</li>
+      <li>
+        <strong>Con autorización</strong>Solo la madre, el padre o el representante legal registra al
+        niño y autoriza el uso de sus datos.
+      </li>
+      <li>
+        <strong>Basada en guías de aula</strong>Los juegos salen de guías prácticas de lectoescritura
+        usadas en clase.
+      </li>
+    </ul>
+    <p class="aviso">
+      Esta herramienta acompaña el trabajo de docentes y terapeutas. No reemplaza una evaluación ni
+      un tratamiento profesional.
+    </p>
+  </section>
+
+  <section class="cierre" aria-labelledby="titulo-cierre">
+    <app-nicoo class="cierre-nicoo" aria-hidden="true" />
+    <h2 id="titulo-cierre">Nicoo te espera</h2>
+    <p>Crea tu cuenta y empieza a practicar la lectura y la escritura con tu hijo.</p>
+    <div class="acciones acciones-centro">
+      <a class="boton boton-sol" routerLink="/registro">Crear cuenta</a>
+      <a class="boton" routerLink="/login">Iniciar sesión</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p><strong>¡¡Seguimos Aprehendiendo!!</strong></p>
+  <p>Proyecto académico del bootcamp de Desarrollo Web Full Stack, 2026. Hecho por Lorly Fuentes.</p>
+</footer>

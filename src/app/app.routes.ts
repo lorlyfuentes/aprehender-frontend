@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { Bienvenida } from './pages/bienvenida/bienvenida';
 import { Login } from './pages/login/login';
 import { Registro } from './pages/registro/registro';
 import { Ejercicios } from './pages/ejercicios/ejercicios';
@@ -26,7 +27,7 @@ import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', component: Bienvenida, pathMatch: 'full' },
   { path: 'login', component: Login },
   { path: 'registro', component: Registro },
   {

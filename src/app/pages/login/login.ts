@@ -2,9 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
+import { Nicoo } from '../../components/nicoo/nicoo';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Nicoo],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
