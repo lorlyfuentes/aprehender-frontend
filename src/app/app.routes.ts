@@ -25,6 +25,13 @@ import { MisInformes } from './pages/mis-informes/mis-informes';
 import { NoEncontrada } from './pages/no-encontrada/no-encontrada';
 import { Marco } from './components/marco/marco';
 import { authGuard } from './guards/auth-guard';
+import { rolGuard } from './guards/rol-guard';
+
+const FAMILIA = ['familia'];
+const PROFESIONALES = ['docente', 'terapeuta'];
+const FAMILIA_Y_PROFESIONALES = ['familia', 'docente', 'terapeuta'];
+const DOCENTE = ['docente'];
+const ADMIN = ['admin'];
 
 export const routes: Routes = [
   { path: '', component: Bienvenida, pathMatch: 'full' },
@@ -34,28 +41,33 @@ export const routes: Routes = [
     path: '',
     component: Marco,
     canActivate: [authGuard],
+    canActivateChild: [rolGuard],
     children: [
-      { path: 'mis-ninos', component: MisNinos },
-      { path: 'mis-datos', component: MisDatos },
-      { path: 'registrar-nino', component: RegistrarNino },
-      { path: 'pagar-plan', component: PagarPlan },
-      { path: 'mis-informes', component: MisInformes },
-      { path: 'ninos/:ninoId/semanas', component: Semanas },
-      { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego },
-      { path: 'ninos/:ninoId/ficha', component: FichaNino },
-      { path: 'ninos/:ninoId/plan/nuevo', component: FormularioPlan },
-      { path: 'ninos/:ninoId/plan/editar', component: FormularioPlan, data: { modo: 'editar' } },
-      { path: 'ninos/:ninoId/sesiones/nueva', component: FormularioSesion },
-      { path: 'ninos/:ninoId/progreso/nuevo', component: FormularioProgreso },
-      { path: 'ninos/:ninoId/informes/nuevo', component: FormularioInforme },
-      { path: 'ninos/:ninoId/informes/:informeId', component: VerInforme },
-      { path: 'ninos-asignados', component: NinosAsignados },
-      { path: 'admin/cuentas', component: AdminCuentas },
-      { path: 'admin/asignar', component: AdminAsignar },
-      { path: 'admin/pagos', component: AdminPagos },
+      { path: 'mis-ninos', component: MisNinos, data: { roles: FAMILIA } },
+      { path: 'mis-datos', component: MisDatos, data: { roles: FAMILIA } },
+      { path: 'registrar-nino', component: RegistrarNino, data: { roles: FAMILIA } },
+      { path: 'pagar-plan', component: PagarPlan, data: { roles: FAMILIA } },
+      { path: 'mis-informes', component: MisInformes, data: { roles: FAMILIA } },
+      { path: 'ninos/:ninoId/semanas', component: Semanas, data: { roles: FAMILIA } },
+      { path: 'ninos/:ninoId/juegos/:juegoId', component: Juego, data: { roles: FAMILIA } },
+      { path: 'ninos/:ninoId/ficha', component: FichaNino, data: { roles: PROFESIONALES } },
+      { path: 'ninos/:ninoId/plan/nuevo', component: FormularioPlan, data: { roles: PROFESIONALES } },
+      { path: 'ninos/:ninoId/plan/editar', component: FormularioPlan, data: { modo: 'editar', roles: PROFESIONALES } },
+      { path: 'ninos/:ninoId/sesiones/nueva', component: FormularioSesion, data: { roles: PROFESIONALES } },
+      { path: 'ninos/:ninoId/progreso/nuevo', component: FormularioProgreso, data: { roles: PROFESIONALES } },
+      { path: 'ninos/:ninoId/informes/nuevo', component: FormularioInforme, data: { roles: PROFESIONALES } },
+      {
+        path: 'ninos/:ninoId/informes/:informeId',
+        component: VerInforme,
+        data: { roles: FAMILIA_Y_PROFESIONALES },
+      },
+      { path: 'ninos-asignados', component: NinosAsignados, data: { roles: PROFESIONALES } },
+      { path: 'admin/cuentas', component: AdminCuentas, data: { roles: ADMIN } },
+      { path: 'admin/asignar', component: AdminAsignar, data: { roles: ADMIN } },
+      { path: 'admin/pagos', component: AdminPagos, data: { roles: ADMIN } },
       { path: 'ejercicios', component: Ejercicios },
-      { path: 'ejercicios/nuevo', component: FormularioEjercicio },
-      { path: 'ejercicios/:id/editar', component: FormularioEjercicio },
+      { path: 'ejercicios/nuevo', component: FormularioEjercicio, data: { roles: DOCENTE } },
+      { path: 'ejercicios/:id/editar', component: FormularioEjercicio, data: { roles: DOCENTE } },
       { path: 'ejercicios/:id', component: DetalleEjercicio },
     ],
   },
